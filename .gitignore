@@ -1,0 +1,23 @@
+# ── Your private data NEVER belongs in git ──────────────────────────────────
+# This template is public. Your career data, search state, and config stay local.
+
+config.json
+
+# Search state + everything generated from your real search
+job-search/
+work-history/
+
+# But DO keep the example templates that ship with the repo:
+!templates/
+!templates/**
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Secrets, just in case
+.env
+.env.*
+*.pem
