@@ -1,0 +1,40 @@
+{
+  "$comment": "Copy this to config.json and fill it in. config.json is gitignored — it stays on your machine. Run ./setup.sh to generate it interactively.",
+
+  "name": "Your Name",
+  "target_role": "Product Manager",
+
+  "paths": {
+    "$comment": "Where the system reads and writes. Use absolute paths or ~. jobsearch_dir holds search state (queue, tracker, drafts). workhistory_dir is your read-only career evidence (resume bullet bank, positioning).",
+    "jobsearch_dir": "~/job-search-os/job-search",
+    "workhistory_dir": "~/job-search-os/work-history"
+  },
+
+  "hard_filters": {
+    "$comment": "Roles failing any of these are dropped before scoring. Adapt to your search.",
+    "discipline": "Product Manager",
+    "exclude_disciplines": ["Program Manager", "Technical Program Manager"],
+    "seniority": "Senior+",
+    "location": "US-based; Remote-US or <your metro>",
+    "anti_patterns": ["heavy cross-timezone coordination"]
+  },
+
+  "demonstrated_domains": [
+    "$comment — these are the areas YOUR work history actually proves. They GATE the tier (a role in a domain you've shipped in = top tier). Map your own.",
+    "D1: <e.g. Analytics, 3+ yrs>",
+    "D2: <e.g. Enterprise / internal tools, 4+ yrs>",
+    "D3: <e.g. AI / ML products>"
+  ],
+
+  "ideal_bands": [
+    {"$comment": "Aspirational directions you're steering toward. These drive RANK + daily slate, not the tier. Weight 0–1.", "name": "<e.g. AI-native product>", "weight": 1.0},
+    {"name": "<e.g. 0-to-1 / new product>", "weight": 0.8},
+    {"name": "<e.g. senior enterprise PM>", "weight": 0.6}
+  ],
+
+  "integrations": {
+    "$comment": "Optional. The system uses your logged-in Chrome (LinkedIn) and Gmail (job-alert digests) via Claude Code MCP. No credentials are stored here.",
+    "use_linkedin_chrome": true,
+    "use_gmail_alerts": true
+  }
+}
