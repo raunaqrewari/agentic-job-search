@@ -53,7 +53,7 @@ Then, in Claude Code, run your first pull and draft. Full walkthrough → **[doc
 ## How it fits together
 
 You bring three things (the `setup.sh` scaffolds blank, example-filled versions):
-1. **`work-history/`** — your career evidence: a resume bullet bank + positioning statements. The drafter reads this; it never edits it.
+1. **`work-history/`** — your career evidence: a resume bullet bank, positioning statements, a career timeline, behavioral `stories/`, per-era `chapters/`, and a peer-quote pool. The drafter and prep steps read these; they never edit them. (`setup.sh` scaffolds every file with an example-filled version; the bullet bank + positioning are the two to fill first.)
 2. **`priorities.md`** — your hard filters, demonstrated domains, and target bands. You own "Current focus"; the agent maintains "Observed patterns."
 3. **`discovery.md`** — the role-first query set the discovery sweep runs.
 

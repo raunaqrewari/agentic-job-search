@@ -23,7 +23,7 @@ Resolve `${JOBSEARCH_DIR}` and `${WORKHISTORY_DIR}` from `config.json` before an
 - `${JOBSEARCH_DIR}/queue.md` — dedupe target for new roles.
 - `${JOBSEARCH_DIR}/applications/tracker.md` — dedupe target; also for cross-referencing inbound conversations to existing tracker rows.
 - `${JOBSEARCH_DIR}/networking/warm-intros.md` — existing company entries (refresh vs new).
-- `${WORKHISTORY_DIR}/positioning.md` — tone + framing prompts for reply drafting.
+- `${WORKHISTORY_DIR}/synthesis/positioning.md` — tone + framing prompts for reply drafting.
 
 Identify per-channel cutoffs from inbound.md header (default each to your search start date if absent):
 - `<!-- last-mined-email: YYYY-MM-DD -->`

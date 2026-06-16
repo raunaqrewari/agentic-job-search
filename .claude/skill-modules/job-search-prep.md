@@ -162,7 +162,7 @@ Pull the canonical self-intro verbatim from the `## About Me` section, then appl
 ...
 
 ### Gap flag
-{If JD emphasizes a competency you lack a story for: "JD calls for X; closest stories are Y and Z but neither lands directly. Either skip the topic or improvise from the {relevant chapter} timeline. Best long-term fix: write a new STAR for X this week — log in work-history/timeline.md."}
+{If JD emphasizes a competency you lack a story for: "JD calls for X; closest stories are Y and Z but neither lands directly. Either skip the topic or improvise from the {relevant chapter} timeline. Best long-term fix: write a new STAR for X this week — log in work-history/career-timeline.md."}
 
 ## Concepts to keep top of mind  _[standard — selected from your `essentials.md` + `talking-points.md`]_
 

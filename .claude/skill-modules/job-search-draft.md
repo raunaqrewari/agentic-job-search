@@ -62,7 +62,7 @@ In one batched tool call, read these once for the whole session:
 Layer 2 chapter files (`chapters/YYYY-*.md`) are only read on-demand if `resume-master.md` doesn't have enough bullets for the role's competency tags.
 
 And list:
-8. `${WORKHISTORY_DIR}/behavioral-stories/` (filenames only)
+8. `${WORKHISTORY_DIR}/stories/` (filenames only)
 
 The data-flow spec at `${WORKHISTORY_DIR}/README.md` is the contract.
 
@@ -440,8 +440,8 @@ One message per contact in the contacts list (max 5).
 
 ### 3f. Story-reuse check
 
-After writing the cover letter, check: which `behavioral-stories/NN-*.md` would back this role in interviews? If you'd reuse the same 2 stories as the previous role drafted this session, flag to the user:
-> *"⚠️ Reusing {story-title} for the Nth role in a row. behavioral-stories/ has {N} entries — log 'need a 3rd deployable story for AI-PM roles' in work-history/timeline.md."*
+After writing the cover letter, check: which `stories/NN-*.md` would back this role in interviews? If you'd reuse the same 2 stories as the previous role drafted this session, flag to the user:
+> *"⚠️ Reusing {story-title} for the Nth role in a row. stories/ has {N} entries — log 'need a 3rd deployable story for AI-PM roles' in work-history/career-timeline.md."*
 
 ### 3g. Update tracker.md (REQUIRED — same turn)
 
