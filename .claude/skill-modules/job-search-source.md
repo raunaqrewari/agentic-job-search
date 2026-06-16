@@ -36,7 +36,7 @@ In one batched call:
 
 ## Step 2 — Harvest Gmail job-alert digests (primary backbone)
 
-Reuse the Module 0 logic from `~/.claude/skill-modules/job-search-inbound.md` (read it if you need the exact digest-parsing rules), via the Gmail MCP — **no Chrome.**
+Reuse the Module 0 logic from `.claude/skill-modules/job-search-inbound.md` (read it if you need the exact digest-parsing rules), via the Gmail MCP — **no Chrome.**
 
 1. `search_threads` for recent job-alert digests, e.g. queries like:
    - `from:jobalerts-noreply@linkedin.com newer_than:2d`
@@ -136,10 +136,10 @@ In interactive mode, show the 3 and let the user confirm / swap before drafting.
 
 ## Step 8 — Draft today's slate (skip if --no-draft)
 
-Draft the `★` rows from the Step 7.5 slate (default up to **3**; override with `--max-draft=N`), Tier 1 first. For each, invoke the existing **`resume-pipeline`** skill (it's headless: draft → independent judge → revise → render to md/docx/pdf, and it enforces the authoring rules + resume-judge gate). Pass the JD object:
+Draft the `★` rows from the Step 7.5 slate (default up to **3**; override with `--max-draft=N`), Tier 1 first. For each, run the **resume sub-pipeline documented in `job-search-draft.md` §3b** headlessly: select bullets from `resume-master.md` → write the per-role markdown → render via `${JOBSEARCH_DIR}/_tools/render-resume.sh` → run the **Judge** (`.claude/skill-modules/resume-judge.md`, §3b.8) → rewrite FAILs → re-render (≤2 iterations). It enforces the same authoring rules + Judge gate as the interactive draft. Work one role at a time with this JD context:
 
 ```
-[{ slug: "<company-role-slug>", company: "<Company>", role: "<Role>", jdText: "<the fetched JD>" }]
+{ slug: "<company-role-slug>", company: "<Company>", role: "<Role>", jdText: "<the fetched JD>" }
 ```
 
 Then, for each drafted role:

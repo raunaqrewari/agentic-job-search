@@ -135,13 +135,27 @@ These unlock the LinkedIn pull and Gmail job-alert mining. They use your **alrea
 sessions through Claude Code's built-in integrations — **no passwords or tokens are stored in
 the repo** (see [Privacy](PRIVACY.md)).
 
-- **Chrome** — sign in to LinkedIn in Chrome as you normally would. `/job-search-pull` drives
-  that logged-in tab.
+- **Chrome** — sign in to LinkedIn in Chrome as you normally would. `/job-search-pull` and the
+  contact-discovery step of `/job-search-draft` attach to that logged-in tab over the Chrome
+  DevTools Protocol, so Chrome must be launched with remote debugging enabled:
+
+  ```bash
+  # macOS — quit Chrome first, then:
+  /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222
+  ```
+
+  If you skip this, run those commands with `--no-chrome` and they fall back to local data.
 - **Gmail** — make sure your job-alert emails land in the Gmail account Claude Code can read.
   `/job-search-source` mines those digests.
 
 Everything except these two integrations works fully offline. Skip this step and the web/ATS
 half of discovery still runs.
+
+> **Rendering to DOCX/PDF.** `/job-search-draft` renders each resume to DOCX + PDF via
+> `${JOBSEARCH_DIR}/_tools/render-resume.sh`, which needs **pandoc** and a **PDF engine**
+> (`weasyprint`, `wkhtmltopdf`, or a LaTeX engine). Install them once:
+> `brew install pandoc weasyprint` (macOS) or `sudo apt-get install pandoc && pip install weasyprint`
+> (Linux). Without a PDF engine the DOCX still renders; only the page-count gate is skipped.
 
 **✓ What good looks like**
 

@@ -11,6 +11,9 @@ work-history/
 !templates/
 !templates/**
 
+# Claude Code per-user local settings (may contain absolute home paths)
+.claude/settings.local.json
+
 # OS / editor
 .DS_Store
 *.swp

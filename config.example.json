@@ -2,6 +2,9 @@
   "$comment": "Copy this to config.json and fill it in. config.json is gitignored — it stays on your machine. Run ./setup.sh to generate it interactively.",
 
   "name": "Your Name",
+  "email": "you@email.com",
+  "linkedin": "your-handle",
+  "$comment_contact": "name + email + linkedin populate the resume contact line and the cover-letter letterhead (NO phone, by design).",
   "target_role": "Product Manager",
 
   "paths": {

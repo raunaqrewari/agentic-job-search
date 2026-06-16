@@ -28,6 +28,8 @@ ask() { # ask "Prompt" "default" -> echoes the answer
 }
 
 NAME="$(ask "Your name" "Your Name")"
+EMAIL="$(ask "Your email (for resume + cover letterhead)" "you@email.com")"
+LINKEDIN="$(ask "Your LinkedIn handle (the part after linkedin.com/in/)" "your-handle")"
 ROLE="$(ask "Target role" "Product Manager")"
 JOBSEARCH_DIR="$(ask "Job-search state folder" "$HOME/job-search-os/job-search")"
 WORKHISTORY_DIR="$(ask "Career-evidence folder" "$HOME/job-search-os/work-history")"
@@ -40,6 +42,8 @@ WH_EXPANDED="${WORKHISTORY_DIR/#\~/$HOME}"
 cat > "$REPO_DIR/config.json" <<JSON
 {
   "name": "$NAME",
+  "email": "$EMAIL",
+  "linkedin": "$LINKEDIN",
   "target_role": "$ROLE",
   "paths": {
     "jobsearch_dir": "$JOBSEARCH_DIR",
@@ -60,32 +64,78 @@ JSON
 cyan "✓ Wrote config.json"
 
 # ── Scaffold folders from templates (never overwrite existing files) ─────────
-copy_template() { # copy_template <src> <dest>
-  local src="$1" dest="$2"
+copy_template() { # copy_template <src> <dest> [chmod-flag]
+  local src="$1" dest="$2" mode="${3:-}"
   mkdir -p "$(dirname "$dest")"
   if [[ -e "$dest" ]]; then
     dim "  skip (exists): $dest"
   else
     cp "$src" "$dest"
+    [[ "$mode" == "+x" ]] && chmod +x "$dest"
     echo "  + $dest"
   fi
 }
 
 echo
 cyan "Scaffolding your folders from templates/…"
-copy_template "$REPO_DIR/templates/job-search/priorities.example.md"             "$JS_EXPANDED/priorities.md"
-copy_template "$REPO_DIR/templates/job-search/discovery.example.md"              "$JS_EXPANDED/discovery.md"
-copy_template "$REPO_DIR/templates/work-history/resume-master.example.md"        "$WH_EXPANDED/resume-master.md"
+
+# --- Job-search state ---
+copy_template "$REPO_DIR/templates/job-search/priorities.example.md"  "$JS_EXPANDED/priorities.md"
+copy_template "$REPO_DIR/templates/job-search/discovery.example.md"   "$JS_EXPANDED/discovery.md"
+copy_template "$REPO_DIR/templates/job-search/field-notes.example.md" "$JS_EXPANDED/field-notes.md"
+copy_template "$REPO_DIR/templates/job-search/_tools/render-resume.sh" "$JS_EXPANDED/_tools/render-resume.sh" "+x"
+copy_template "$REPO_DIR/templates/job-search/_tools/render-cover.sh"  "$JS_EXPANDED/_tools/render-cover.sh"  "+x"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/frameworks-and-questions.example.md" "$JS_EXPANDED/interview-prep/frameworks-and-questions.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/essentials.example.md"               "$JS_EXPANDED/interview-prep/essentials.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/practice-log.example.md"             "$JS_EXPANDED/interview-prep/practice-log.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/curriculum.example.md"               "$JS_EXPANDED/interview-prep/curriculum.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/talking-points.example.md"           "$JS_EXPANDED/interview-prep/talking-points.md"
+
+# --- Career evidence (read-only source for drafts) ---
+copy_template "$REPO_DIR/templates/work-history/README.example.md"                "$WH_EXPANDED/README.md"
+copy_template "$REPO_DIR/templates/work-history/resume-master.example.md"         "$WH_EXPANDED/resume-master.md"
+copy_template "$REPO_DIR/templates/work-history/career-timeline.example.md"       "$WH_EXPANDED/career-timeline.md"
 copy_template "$REPO_DIR/templates/work-history/synthesis/positioning.example.md" "$WH_EXPANDED/synthesis/positioning.md"
+copy_template "$REPO_DIR/templates/work-history/synthesis/peer-quotes.example.md" "$WH_EXPANDED/synthesis/peer-quotes.md"
+copy_template "$REPO_DIR/templates/work-history/stories/README.example.md"        "$WH_EXPANDED/stories/README.md"
+copy_template "$REPO_DIR/templates/work-history/stories/01-example-story.example.md" "$WH_EXPANDED/stories/01-example-story.md"
+copy_template "$REPO_DIR/templates/work-history/chapters/2024-example-chapter.example.md" "$WH_EXPANDED/chapters/2024-example-chapter.md"
+
+# --- Empty working files the modules append to (create only if absent) ───────
+seed_empty() { # seed_empty <dest> <heading>
+  local dest="$1" heading="$2"
+  mkdir -p "$(dirname "$dest")"
+  if [[ -e "$dest" ]]; then dim "  skip (exists): $dest"; else printf '%s\n' "$heading" > "$dest"; echo "  + $dest"; fi
+}
+seed_empty "$JS_EXPANDED/queue.md"                 "# Queue"
+seed_empty "$JS_EXPANDED/saved-jobs-raw.md"        "# Saved-jobs raw log"
+seed_empty "$JS_EXPANDED/inbound.md"               "# Inbound"
+seed_empty "$JS_EXPANDED/todos.md"                 "# Todos"
+seed_empty "$JS_EXPANDED/applications/tracker.md"  "# Application Tracker"
+seed_empty "$JS_EXPANDED/networking/warm-intros.md" "# Warm intros"
+
+# --- Letterhead for cover letters (generated from your config) ───────────────
+LH="$JS_EXPANDED/_tools/letterhead.md"
+if [[ -e "$LH" ]]; then
+  dim "  skip (exists): $LH"
+else
+  cat > "$LH" <<LETTERHEAD
+**$NAME**
+$EMAIL | linkedin.com/in/$LINKEDIN
+LETTERHEAD
+  echo "  + $LH"
+fi
 
 echo
 cyan "── Done. Next steps ──"
 cat <<NEXT
   1. Fill in your career evidence:  $WH_EXPANDED/resume-master.md
                                     $WH_EXPANDED/synthesis/positioning.md
+                                    $WH_EXPANDED/career-timeline.md  (+ stories/, chapters/)
   2. Set your priorities/filters:   $JS_EXPANDED/priorities.md
-  3. In Claude Code, run your first discovery:  /job-search-source   (or /job-search-pull)
-  4. Then draft materials for a role:           /job-search-draft
+  3. (For DOCX/PDF output) install:  pandoc + a PDF engine (weasyprint or basictex)
+  4. In Claude Code, run your first discovery:  /job-search-source   (or /job-search-pull)
+  5. Then draft materials for a role:           /job-search-draft
 
   Full walkthrough → docs/QUICKSTART.md
 NEXT
