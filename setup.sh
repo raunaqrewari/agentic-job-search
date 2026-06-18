@@ -99,6 +99,8 @@ copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank
 copy_template "$REPO_DIR/templates/job-search/interview-prep/outcome-calibration.example.md"      "$JS_EXPANDED/interview-prep/outcome-calibration.md"
 
 # --- Career evidence (read-only source for drafts) ---
+# seed.md is the 10-min start; the rest of the bank fills in via the mock/capture loop.
+copy_template "$REPO_DIR/templates/work-history/seed.example.md"                  "$WH_EXPANDED/seed.md"
 copy_template "$REPO_DIR/templates/work-history/README.example.md"                "$WH_EXPANDED/README.md"
 copy_template "$REPO_DIR/templates/work-history/resume-master.example.md"         "$WH_EXPANDED/resume-master.md"
 copy_template "$REPO_DIR/templates/work-history/career-timeline.example.md"       "$WH_EXPANDED/career-timeline.md"
@@ -136,13 +138,13 @@ fi
 echo
 cyan "── Done. Next steps ──"
 cat <<NEXT
-  1. Fill in your career evidence:  $WH_EXPANDED/resume-master.md
-                                    $WH_EXPANDED/synthesis/positioning.md
-                                    $WH_EXPANDED/career-timeline.md  (+ stories/, chapters/)
-  2. Set your priorities/filters:   $JS_EXPANDED/priorities.md
+  1. Fill the 10-min seed (that's all you need to start):  $WH_EXPANDED/seed.md
+  2. Set your priorities/filters:                          $JS_EXPANDED/priorities.md
   3. (For DOCX/PDF output) install:  pandoc + a PDF engine (weasyprint or basictex)
   4. In Claude Code, run your first discovery:  /job-search-discover   (or /job-search-pull)
-  5. Then draft materials for a role:           /job-search-draft
+  5. Draft materials for a role:                /job-search-draft
+  6. Then grow your bank by practicing:         /mock-interview
 
-  Full walkthrough → docs/QUICKSTART.md
+  The rest of work-history/ fills in as you go — every mock + real interview captures
+  what you say and writes it back. Full walkthrough → docs/QUICKSTART.md
 NEXT
