@@ -10,7 +10,6 @@ On setup, the `.example.md` suffix is dropped and each file lands in the configu
 |---|---|---|
 | `job-search/priorities.example.md` | `priorities.md` | The tier + 0–100 rank scoring rules. Reusable framework; you fill in your focus, domains, and filters. |
 | `job-search/discovery.example.md` | `discovery.md` | The role-first query set + ATS liveness-check list. You swap in your titles and differentiator keywords. |
-| `job-search/field-notes.example.md` | `field-notes.md` | The reflection-journal + the canonical trigger procedure every module's final step invokes. |
 | `job-search/_tools/render-resume.sh` | `_tools/render-resume.sh` | Renders a resume markdown to DOCX + PDF and prints the page-count gate. (Installed executable.) |
 | `job-search/_tools/render-cover.sh` | `_tools/render-cover.sh` | Renders a cover letter to a letterheaded PDF. (Installed executable.) |
 | `job-search/interview-prep/*.example.md` | `interview-prep/*.md` | Reference scaffolds (frameworks, essentials, practice log, curriculum, talking points) the prep doc links to. |

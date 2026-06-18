@@ -42,13 +42,16 @@ Then, in Claude Code, run your first pull and draft. Full walkthrough → **[doc
 
 ## The commands
 
-| Command | What it does | Frequency |
-|---|---|---|
-| `/job-search-source` | Headless discovery sweep (Gmail + web + ATS) | daily (automatable) |
-| `/job-search-pull` | Interactive LinkedIn pull + learning-signal update | 2–3×/week |
-| `/job-search-draft` | Draft resume + cover + contacts + outreach (with the Judge) | on demand |
-| `/job-search-prep` | Per-round interview prep docs | before interviews |
-| `/job-search-inbound` | Mine recruiter emails / DMs / profile views → draft replies | weekly |
+The product is one loop — **discover → rank → tailor → track → prep → iterate**:
+
+| Command | Stage | What it does | Frequency |
+|---|---|---|---|
+| `/job-search-discover` | discover + rank | Sweep (Gmail digests + web + ATS) → ranked queue + daily apply slate | daily (automatable) |
+| `/job-search-pull` | discover + rank | Interactive LinkedIn pull + learning-signal update | 2–3×/week |
+| `/job-search-draft` | tailor | Draft resume + cover + contacts + outreach behind the Judge gate | on demand |
+| `/job-search-track` | track | Record an application, advance status, sweep Gmail for updates | per application |
+| `/job-search-prep` | prep | Per-round interview prep docs | before interviews |
+| `/mock-interview` | prep + iterate | Practice vs. blind AI interviewers; capture writes results back to your bank | ongoing |
 
 ## How it fits together
 

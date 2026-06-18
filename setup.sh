@@ -82,7 +82,6 @@ cyan "Scaffolding your folders from templates/…"
 # --- Job-search state ---
 copy_template "$REPO_DIR/templates/job-search/priorities.example.md"  "$JS_EXPANDED/priorities.md"
 copy_template "$REPO_DIR/templates/job-search/discovery.example.md"   "$JS_EXPANDED/discovery.md"
-copy_template "$REPO_DIR/templates/job-search/field-notes.example.md" "$JS_EXPANDED/field-notes.md"
 copy_template "$REPO_DIR/templates/job-search/_tools/render-resume.sh" "$JS_EXPANDED/_tools/render-resume.sh" "+x"
 copy_template "$REPO_DIR/templates/job-search/_tools/render-cover.sh"  "$JS_EXPANDED/_tools/render-cover.sh"  "+x"
 copy_template "$REPO_DIR/templates/job-search/interview-prep/frameworks-and-questions.example.md" "$JS_EXPANDED/interview-prep/frameworks-and-questions.md"
@@ -134,7 +133,7 @@ cat <<NEXT
                                     $WH_EXPANDED/career-timeline.md  (+ stories/, chapters/)
   2. Set your priorities/filters:   $JS_EXPANDED/priorities.md
   3. (For DOCX/PDF output) install:  pandoc + a PDF engine (weasyprint or basictex)
-  4. In Claude Code, run your first discovery:  /job-search-source   (or /job-search-pull)
+  4. In Claude Code, run your first discovery:  /job-search-discover   (or /job-search-pull)
   5. Then draft materials for a role:           /job-search-draft
 
   Full walkthrough → docs/QUICKSTART.md
