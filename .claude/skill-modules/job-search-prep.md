@@ -2,7 +2,7 @@
 description: Generate interview prep for a specific role — pulls JD, company research, behavioral story matches, product-sense exercise, and questions to ask. Triggered manually or auto-flagged from the morning brief when tracker status moves to `screen` or `onsite`.
 ---
 
-You are running `/job-search prep` — the interview prep generator. Today's date is in your system context.
+You are running `/job-search-prep` — the interview prep generator. Today's date is in your system context.
 
 This command runs **interactively**. Chrome MCP use is **optional** (only for JD refetch + company news scrape). If Chrome is unavailable, fall back to local data.
 
@@ -12,7 +12,7 @@ Resolve `${JOBSEARCH_DIR}` and `${WORKHISTORY_DIR}` from `config.json` (`paths.j
 
 ## Invocation
 
-`/job-search prep "Company / Role" [--round screen|onsite|hm|product|exec|behavioral] [--no-chrome]`
+`/job-search-prep "Company / Role" [--round screen|onsite|hm|product|exec|behavioral] [--no-chrome]`
 
 - **Default round** is inferred from tracker status: `screen` if status is `screen`, `onsite` if status is `onsite`.
 - `--no-chrome` → skip the Chrome steps (work from local data only).
@@ -264,11 +264,3 @@ Review the prep doc before the call. Re-run with --round={different} if you have
 - **`stories/` has fewer than 3 deployable stories:** use what's there, flag the gap loudly. This is a real bottleneck and should keep being surfaced.
 - **Re-running for same Company + round:** append a `## Re-prep — {date}` section to the existing file rather than overwriting; preserves the original prep as a reference.
 - **Prep for a round-type you haven't done at this company yet:** create a new file with the round suffix; one company can have multiple prep files (e.g., `acme-pm-api-growth-screen.md`, `acme-pm-api-growth-onsite.md`).
-
----
-
-## Final step — Field-notes trigger check
-
-Before returning, run the canonical field-notes trigger procedure documented at `${JOBSEARCH_DIR}/field-notes.md` → "How modules invoke the trigger system".
-
-In short: check the trigger conditions; if any fired clearly, pre-draft the entry, ask the user the 60-sec-pitch question, append (or log to Skipped pauses on `skip` reply). Single ask per run, max. Never blocks the main work — this is the very last step after the run summary is delivered.
