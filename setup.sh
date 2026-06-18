@@ -89,6 +89,14 @@ copy_template "$REPO_DIR/templates/job-search/interview-prep/essentials.example.
 copy_template "$REPO_DIR/templates/job-search/interview-prep/practice-log.example.md"             "$JS_EXPANDED/interview-prep/practice-log.md"
 copy_template "$REPO_DIR/templates/job-search/interview-prep/curriculum.example.md"               "$JS_EXPANDED/interview-prep/curriculum.md"
 copy_template "$REPO_DIR/templates/job-search/interview-prep/talking-points.example.md"           "$JS_EXPANDED/interview-prep/talking-points.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/competency-map.example.md"           "$JS_EXPANDED/interview-prep/competency-map.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-panel.example.md"     "$JS_EXPANDED/interview-prep/mock-interview-panel.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-rubrics.example.md"   "$JS_EXPANDED/interview-prep/mock-interview-rubrics.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank-axis1-product-sense.example.md" "$JS_EXPANDED/interview-prep/mock-interview-bank-axis1-product-sense.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank-axis1-analytics.example.md"     "$JS_EXPANDED/interview-prep/mock-interview-bank-axis1-analytics.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank-axis2.example.md"               "$JS_EXPANDED/interview-prep/mock-interview-bank-axis2.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank-axis3.example.md"               "$JS_EXPANDED/interview-prep/mock-interview-bank-axis3.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/outcome-calibration.example.md"      "$JS_EXPANDED/interview-prep/outcome-calibration.md"
 
 # --- Career evidence (read-only source for drafts) ---
 copy_template "$REPO_DIR/templates/work-history/README.example.md"                "$WH_EXPANDED/README.md"

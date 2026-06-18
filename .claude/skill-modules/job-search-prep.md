@@ -98,8 +98,8 @@ Pick the **top 3 stories** that pair best with this role's JD. Note any gap: if 
 Produce two reusable sections. A small **fan-out workflow** works well here (research the company + the role in parallel, then synthesize the overlap against the corpus), but plain sequential WebSearch/WebFetch is fine for a quick prep.
 
 1. **Company + role-work context** — WebSearch/WebFetch the company (no Chrome needed): what it sells (product pillars), business model, **where the JD's specific product area + its core mechanic fit** (the cost driver / key lever for that surface), recent strategic direction, and the competitive frame. Plus what a PM *at this level* owns and is evaluated on. Distill to ~250 words; flag any unverified figure.
-2. **Overlap map — drill vs. learn** — map the corpus (`positioning.md` incl. About Me + statements, `stories/README.md`, your master bullet bank, evidence-by-axis notes, relevant chapters) against the role into three buckets:
-   - **DIRECT (drill — strong, go deeper):** clean matches. Each tagged with the mock-interview axis/competency to drill (e.g. "drill {axis.competency} via {interviewer}").
+2. **Overlap map — drill vs. learn** — map the corpus (`positioning.md` incl. About Me + statements, `stories/README.md`, your master bullet bank, your evidence-by-axis notes if you keep any (optional), relevant chapters) against the role into three buckets:
+   - **DIRECT (drill — strong, go deeper):** clean matches. Each tagged with the mock-interview axis/competency to drill + the interviewer that owns it (`behavioral-pm-interviewer` for Axis 2 + 1.5/1.7; `ai-pm-interviewer` for Axis 3 + 4.3/4.4; `product-sense-pm-interviewer` for 1.1–1.4/1.8; `product-analytics-pm-interviewer` for 1.6 + analytics cases) — e.g. "drill {axis.competency} via {interviewer}".
    - **TANGENTIAL (bridge carefully):** adjacent; name the gap to acknowledge. Each tagged with a mock move.
    - **GAPS (study before the loop):** little/no evidence; each with a learn-move + honest framing.
    This section is the **bridge into `/mock-interview` targeting** — be honest, do not inflate overlap. For a warm/early call it's the multi-week prep plan, not all needed for the first conversation.
@@ -221,7 +221,7 @@ Pick 5 — 3 you'd ask anyone, 2 specific to this role's signals.
 ## Overlap map — drill vs. learn (feeds `/mock-interview`)  _[standard — from Step 5.5; strategic prep, not all needed for the first call]_
 
 ### 1. DIRECT OVERLAP — DRILL (already strong, go deeper)
-{4-6 clean matches; each cites the specific story/chapter/artifact + ends with "Mock: drill {axis.competency} via {interviewer}"}
+{4-6 clean matches; each cites the specific story/chapter/artifact + ends with "Mock: drill {axis.competency} via {interviewer}" — interviewer is one of `behavioral-pm-interviewer` / `ai-pm-interviewer` / `product-sense-pm-interviewer` / `product-analytics-pm-interviewer`}
 
 ### 2. TANGENTIAL OVERLAP — BRIDGE CAREFULLY (name the gap)
 {3-5 adjacent items; each names the gap to acknowledge + a mock move}

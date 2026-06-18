@@ -14,7 +14,7 @@ The standing plan for getting interview-ready and staying there — the foundati
 - [ ] `talking-points.md` has your "what makes you different" answers.
 
 ## Phase 2 — Per-pipeline (each time a role hits `screen` / `onsite`)
-- [ ] Run `/job-search prep "Company / Role"` -> generates the role prep doc.
+- [ ] Run `/job-search-prep "Company / Role"` -> generates the role prep doc.
 - [ ] Select 3 STAR stories + 3–5 concepts for this JD.
 - [ ] Build the overlap map (drill vs. learn).
 
