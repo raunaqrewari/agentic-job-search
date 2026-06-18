@@ -1,11 +1,19 @@
 # Quickstart
 
-Clone to first tailored resume in about 30 minutes. Every step has a copy-pasteable
+Clone to your first tailored resume in about 30 minutes. Every step has a copy-pasteable
 command and a **✓ What good looks like** checkpoint so you know it worked before moving on.
+
+The big idea: **you don't fill in your whole career up front.** You write a 10-minute *seed*,
+and the loop builds the rest. Every mock interview and real-interview debrief captures what you
+said and writes it back into your evidence bank — so your bank, resume, and ranking get sharper
+as you go. The first draft is intentionally rough; that's the point.
+
+For the full product spec — scope, the tracking model, what's deliberately *not* built — see
+**[docs/PRD.md](PRD.md)**. This page is the hands-on path.
 
 You need [Claude Code](https://claude.com/claude-code), a terminal, and macOS or Linux.
 A logged-in Chrome and Gmail unlock the discovery and pull integrations — **optional but
-recommended** (see [Step 5](#5-optional-connect-chrome--gmail)).
+recommended** (see [Step 4](#4-optional-connect-chrome--gmail)).
 
 Throughout, `${JOBSEARCH_DIR}` and `${WORKHISTORY_DIR}` are the two folders the system
 reads and writes. `setup.sh` decides where they live and records the paths in `config.json`.
@@ -40,78 +48,60 @@ asked no questions or wrote nothing, re-run it from the repo root.
 
 ---
 
-## 2. Fill in your `work-history/` (about 10 min — the highest-leverage step)
+## 2. Fill the seed (about 10 min — not your whole history)
 
-This is your career evidence. The drafter reads it to write tailored resumes and never edits
-it. The more honest, specific evidence you put here, the better every draft gets.
+This is the only writing you do before the loop starts. Open `seed.md` in `${WORKHISTORY_DIR}`
+and fill four things:
 
-Open the scaffolded files in `${WORKHISTORY_DIR}` and replace the examples with your own:
-
-- **Resume bullet bank** — every accomplishment you might ever put on a resume, written once.
-  Lead with impact (numbers, adoption, hours saved). One bullet per line. Over-include; the
-  drafter selects per role.
-- **Positioning statements** — a handful of short paragraphs (the system labels them A–H),
-  each framing you for a different kind of role. One might position you as a 0-to-1 builder,
-  another as a senior domain expert. The drafter picks the one that fits each JD.
+- **Career skeleton** — companies, titles, dates. Just the spine.
+- **3–5 raw wins** — one line each, the things you'd say out loud if someone asked what you're
+  proud of. Don't polish. Lead with the outcome.
+- **One positioning sentence** — "I'm a `<role>` who `<the one thing that makes you different>`."
+  This becomes positioning statement **A**.
+- **Priorities** — in `${JOBSEARCH_DIR}/priorities.md` under **`## Current focus`**: your
+  discipline, seniority, metro, 2–3 demonstrated domains, and 2–3 ideal bands. This is what
+  discovery ranks against.
 
 ```bash
-# open the folder in your editor (replace 'code' with your editor)
-code "$(cat config.json | sed -n 's/.*"workhistory_dir": "\(.*\)".*/\1/p' | sed "s|~|$HOME|")"
+# open the seed and priorities in your editor (replace 'code' with your editor)
+JOBSEARCH=$(cat config.json | sed -n 's/.*"jobsearch_dir": "\(.*\)".*/\1/p' | sed "s|~|$HOME|")
+WORKHIST=$(cat config.json | sed -n 's/.*"workhistory_dir": "\(.*\)".*/\1/p' | sed "s|~|$HOME|")
+code "$WORKHIST/seed.md" "$JOBSEARCH/priorities.md"
 ```
+
+The rest of `work-history/` — the full `resume-master.md` bullet bank, `stories/`, `chapters/`,
+the `positioning.md` A–I statements — starts as scaffolded examples and **fills in as you go**
+(Step 6). Don't fill them now.
 
 **✓ What good looks like**
 
-Your bullet bank has 20+ real bullets, each leading with a concrete outcome — not a
-responsibility. You have at least two distinct positioning statements. No `<placeholder>`
-or example text remains.
+`seed.md` has your real career skeleton, 3–5 honest one-line wins, and one positioning sentence.
+`priorities.md`'s `## Current focus` names your real discipline, seniority, and metro, with 2–3
+demonstrated domains tied to actual experience. No `<EXAMPLE: …>` placeholder text remains in
+either. Leave `## Observed patterns`, `## Anti-patterns`, and `## Feedback log` alone — the agent
+maintains those.
 
 ---
 
-## 3. Set your `priorities.md` (about 5 min)
+## 3. Discover and rank (about 5 min)
 
-`priorities.md` (in `${JOBSEARCH_DIR}`) is how the system decides what's worth your time. It
-**judges** roles; `discovery.md` finds them. Edit the **`## Current focus`** section — you own
-it. Set:
-
-- **Hard filters** — discipline, seniority, location, and anti-patterns. Anything that fails a
-  hard filter is dropped before scoring. (These mirror `hard_filters` in `config.json`.)
-- **Demonstrated domains** — the areas your work history actually proves. These **gate the
-  tier**: a role in a domain you've shipped in lands in the top tier.
-- **Ideal bands** — aspirational directions you're steering toward, each weighted 0–1. These
-  drive **rank** and your daily slate, not the tier.
-
-Leave **`## Observed patterns`**, **`## Anti-patterns`**, and **`## Feedback log`** alone — the
-agent maintains those from your save/skip signals.
-
-```bash
-code "$(cat config.json | sed -n 's/.*"jobsearch_dir": "\(.*\)".*/\1/p' | sed "s|~|$HOME|")/priorities.md"
-```
-
-**✓ What good looks like**
-
-`## Current focus` names your real discipline, seniority, and metro; lists 2–3 demonstrated
-domains tied to actual experience; and 2–3 weighted ideal bands. The tier-gate logic now has
-something true to match against.
-
----
-
-## 4. Run your first discovery (about 5 min)
-
-You have two ways to surface roles. Run either (or both) inside Claude Code, from the repo:
+Open Claude Code from the repo and run discover:
 
 ```bash
 claude   # then, at the prompt:
 ```
 
 ```
-/job-search-source
+/job-search-discover
 ```
 
-`/job-search-source` is the headless sweep: it runs the queries in `discovery.md` across the
-web and ATS boards (Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Workday) and, if Gmail
-is connected, mines your job-alert digests. It writes ranked roles into `queue.md`.
+`/job-search-discover` runs the queries in `discovery.md` across the web and ATS boards
+(Greenhouse, Ashby, Lever, Workable, SmartRecruiters, Workday), and — if Gmail is connected —
+folds in your job-alert digests. It drops roles that fail a hard filter, scores the survivors
+by *can-I-win* (tier) × *do-I-want-it* (0–100) against `priorities.md`, and writes a ranked
+list to `queue.md`. **It needs only the seed** — no full work history required.
 
-Or, for an interactive LinkedIn pull (needs Chrome — see Step 5):
+For an interactive LinkedIn pull instead (needs Chrome — see Step 4):
 
 ```
 /job-search-pull
@@ -129,9 +119,9 @@ reason tied to your domains and bands. If the queue is empty, widen the queries 
 
 ---
 
-## 5. (Optional) Connect Chrome + Gmail
+## 4. (Optional) Connect Chrome + Gmail
 
-These unlock the LinkedIn pull and Gmail job-alert mining. They use your **already-logged-in**
+These unlock the LinkedIn pull and Gmail job-alert digests. They use your **already-logged-in**
 sessions through Claude Code's built-in integrations — **no passwords or tokens are stored in
 the repo** (see [Privacy](PRIVACY.md)).
 
@@ -146,7 +136,8 @@ the repo** (see [Privacy](PRIVACY.md)).
 
   If you skip this, run those commands with `--no-chrome` and they fall back to local data.
 - **Gmail** — make sure your job-alert emails land in the Gmail account Claude Code can read.
-  `/job-search-source` mines those digests.
+  `/job-search-discover` folds those digests into the sweep; `/job-search-track sweep` uses Gmail
+  to confirm status changes.
 
 Everything except these two integrations works fully offline. Skip this step and the web/ATS
 half of discovery still runs.
@@ -159,12 +150,12 @@ half of discovery still runs.
 
 **✓ What good looks like**
 
-`/job-search-pull` opens your LinkedIn without asking you to log in, and `/job-search-source`
+`/job-search-pull` opens your LinkedIn without asking you to log in, and `/job-search-discover`
 reports it found job-alert emails.
 
 ---
 
-## 6. Draft on your first role (about 5 min)
+## 5. Draft on your first role (about 5 min)
 
 Pick a role from `queue.md` and run:
 
@@ -182,28 +173,72 @@ blocks the hand-off until it passes:
 3. `networking/contacts-<slug>.md`
 4. `networking/outreach-<slug>.md`
 
-It also adds a row to `applications/tracker.md` in the same turn.
+It marks the role's row in `queue.md` `✎ DRAFTED {date}`. The role **stays in the queue** — no
+tracker row is created yet. (The tracker row gets created later, when you actually apply.)
+
+**Expect this first one to be rough.** With only a seed in the bank, the Judge can't fabricate
+what isn't there — instead of inventing detail, it flags gaps honestly as `[NEED: …]`. That's
+the system working as designed. Step 6 is how those gaps get filled.
 
 **✓ What good looks like**
 
 You have four files for the role under `${JOBSEARCH_DIR}`, the per-role report shows a Judge
-scorecard that **passed**, and `tracker.md` has a new row at status `drafting`. The resume
-leads with impact and reads like *you*, not a generic template.
+scorecard that **passed**, and the role's row in `queue.md` now reads `✎ DRAFTED`. The resume
+leads with impact and reads like *you* — with a few honest `[NEED: …]` flags where your bank is
+still thin.
+
+---
+
+## 6. Record the application and grow your bank
+
+When you actually apply, move the role into the tracker:
+
+```
+/job-search-track applied "Company / Role"
+```
+
+This creates the 9-column tracker row in `applications/tracker.md` and clears the role from
+`queue.md`. Later, `/job-search-track screen|onsite|offer|rejected "Company / Role"` advances
+the status, and `/job-search-track sweep` can scan Gmail for updates.
+
+Then comes the step that makes everything better — practice:
+
+```
+/mock-interview
+```
+
+`/mock-interview` spawns a **blind** AI interviewer (it can't see your prep files, so its
+questions stay honest), asks you questions, and coaches your answers. When the session closes,
+`interview-capture` takes what surfaced and writes it back through your bank:
+chapters → stories → the coverage table → resume bullets → talking points → positioning.
+
+This is the flywheel. Each mock and each real-interview `/job-search-debrief` makes your
+evidence richer and more defensible — because every entry came from being interviewed on it.
+After ~5–8 sessions your bank is richer than you'd ever write by hand.
+
+**✓ What good looks like**
+
+After your first mock, **a new `stories/NN-*.md` file appeared** in `${WORKHISTORY_DIR}`, and **a
+coverage row in `stories/README.md` flipped** to reflect it. That's the bank building itself.
+Run `/job-search-draft` again on a fresh role and the `[NEED: …]` flags start disappearing.
 
 ---
 
 ## You're running
 
-From here the rhythm is:
+The loop is **discover → rank → tailor → track → prep → iterate**, and iterate feeds back into
+the bank that powers discover/rank/tailor. The rhythm:
 
 | When | Run | Why |
 |---|---|---|
-| Daily | `/job-search-source` | fresh roles into the queue (automatable — see [Customization](CUSTOMIZATION.md#automating-the-daily-sweep)) |
+| Daily | `/job-search-discover` | fresh ranked roles into the queue (automatable — see [Customization](CUSTOMIZATION.md#automating-the-daily-sweep)) |
 | 2–3×/week | `/job-search-pull` | LinkedIn pull + teach the ranker |
-| On demand | `/job-search-draft` | tailored materials for a role |
-| Weekly | `/job-search-inbound` | mine recruiter emails / DMs → draft replies |
+| On demand | `/job-search-draft` | tailored materials for a role (marks `✎ DRAFTED`) |
+| When you apply | `/job-search-track applied "…"` | create the tracker row; advance status as you go |
+| Ongoing | `/mock-interview` | practice + grow your bank (the flywheel) |
 | Before interviews | `/job-search-prep` | per-round prep docs |
+| After a real interview | `/job-search-debrief` | capture what surfaced back into the bank |
 
 Want to change how it ranks, discovers, or automates? → **[Customization](CUSTOMIZATION.md)**.
 Wondering what stays on your machine? → **[Privacy](PRIVACY.md)**.
-How it all fits together → **[Architecture](ARCHITECTURE.md)**.
+How it all fits together → **[Architecture](ARCHITECTURE.md)**. The full spec → **[PRD](PRD.md)**.

@@ -1,6 +1,6 @@
 # Agentic Job Search
 
-An agentic job-search **operating system** that runs on [Claude Code](https://claude.com/claude-code). It treats the search as something *learnable*: it discovers roles, ranks them against criteria you co-author, drafts tailored materials behind an un-skippable quality gate, keeps your warm threads from going cold, and runs a daily brief — all from plain-text files on your own machine.
+An agentic job-search **operating system** that runs on [Claude Code](https://claude.com/claude-code). It treats the search as something *learnable*: one loop that discovers roles, ranks them against criteria you co-author, drafts tailored materials behind an un-skippable quality gate, tracks every application, and preps you per round — all from plain-text files on your own machine. And it **builds its own evidence**: you start with a 10-minute seed, and every practice interview writes what you said back into your bank.
 
 > Built by [Raunaq Rewari](https://raunaqrewari.pages.dev) for his own search, then generalized so anyone can clone it. **Your data never leaves your computer.**
 
@@ -8,17 +8,23 @@ An agentic job-search **operating system** that runs on [Claude Code](https://cl
 
 ## What it does
 
+One loop — a flywheel, because **iterate feeds captured evidence back** into the bank that powers discover, rank, and tailor:
+
 ```
- discover ──▶ rank ──▶ draft (resume · cover · contacts · outreach) ──▶ track ──▶ prep
-    ▲                                                                              │
-    └──────────────── learning loop (what you save / skip teaches it) ◀───────────┘
+   discover ──▶ rank ──▶ tailor ──▶ track ──▶ prep ──▶ iterate
+      ▲          (resume · cover · contacts · outreach,           │
+      │           behind the Judge gate)                          │
+      └──────────── evidence bank (the iterate stage backfills) ◀─┘
 ```
 
-- **Discovers** roles two ways: a headless daily sweep (Gmail job alerts + web/ATS search) and an interactive LinkedIn pull.
-- **Ranks** every role against *your* hard filters, demonstrated domains, and target bands — not title-matching.
-- **Drafts** four artifacts per role from your own evidence, with a **Judge** that scores the resume on six criteria and blocks the hand-off until it passes.
-- **Tracks** every application in one file; a morning brief flags what's stale, undrafted, or unprepped.
-- **Learns** from which roles you save vs. skip, and adjusts.
+- **Discovers** roles via a sweep (Gmail job-alert digests + web/ATS search) and an interactive LinkedIn pull, dropping the ones that fail a hard filter.
+- **Ranks** every survivor by *can-I-win* × *do-I-want-it* against your hard filters, demonstrated domains, and target bands — not title-matching.
+- **Tailors** four artifacts per role from your own evidence, with a **Judge** that scores the resume on six criteria and blocks the hand-off until it passes.
+- **Tracks** every application in one file, advancing status from applied through offer.
+- **Preps** you per round, including practice against blind AI interviewers.
+- **Iterates** — every mock and real-interview debrief captures what surfaced and writes it back into your bank, so your evidence, resume, and ranking get sharper over time.
+
+**You don't fill in everything up front.** You write a 10-minute seed; the loop builds the rest.
 
 ## What it is (and isn't)
 
@@ -38,7 +44,7 @@ cd agentic-job-search
 ./setup.sh        # interactive: writes config.json + scaffolds your folders from templates/
 ```
 
-Then, in Claude Code, run your first pull and draft. Full walkthrough → **[docs/QUICKSTART.md](docs/QUICKSTART.md)**.
+Then, in Claude Code, fill the 10-minute seed and run your first discover and draft. Full walkthrough → **[docs/QUICKSTART.md](docs/QUICKSTART.md)**.
 
 ## The commands
 
@@ -55,12 +61,16 @@ The product is one loop — **discover → rank → tailor → track → prep �
 
 ## How it fits together
 
-You bring three things (the `setup.sh` scaffolds blank, example-filled versions):
-1. **`work-history/`** — your career evidence: a resume bullet bank, positioning statements, a career timeline, behavioral `stories/`, per-era `chapters/`, and a peer-quote pool. The drafter and prep steps read these; they never edit them. (`setup.sh` scaffolds every file with an example-filled version; the bullet bank + positioning are the two to fill first.)
-2. **`priorities.md`** — your hard filters, demonstrated domains, and target bands. You own "Current focus"; the agent maintains "Observed patterns."
-3. **`discovery.md`** — the role-first query set the discovery sweep runs.
+You start with two short things (the `setup.sh` scaffolds blank, example-filled versions):
 
-Architecture in depth → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. Customizing it → **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)**.
+1. **`work-history/seed.md`** — your 10-minute seed: career skeleton (companies/titles/dates), 3–5 raw one-line wins, and one positioning sentence. That's it. The rest of `work-history/` — the full resume bullet bank (`resume-master.md`), behavioral `stories/`, per-era `chapters/`, and the `positioning.md` statements — starts as scaffolded examples and **fills itself in as you go**: every `/mock-interview` and `/job-search-debrief` captures what you said and writes it back. The coverage table in `stories/README.md` is your progress bar.
+2. **`priorities.md`** — your hard filters, demonstrated domains, and target bands. You own "Current focus"; the agent maintains "Observed patterns." This is what discovery ranks against.
+
+`discovery.md` — the role-first query set the sweep runs — is scaffolded for you and tunable later.
+
+The first draft is intentionally rough: with a thin bank, the Judge flags `[NEED: …]` gaps honestly instead of fabricating. The loop is what makes it good.
+
+Architecture in depth → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. The full product spec → **[docs/PRD.md](docs/PRD.md)**. Customizing it → **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)**.
 
 ## Privacy
 
