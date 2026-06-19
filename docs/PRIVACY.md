@@ -24,6 +24,12 @@ These two folders hold everything personal, and both live wherever you pointed t
 | `${WORKHISTORY_DIR}` | Your career evidence — resume bullet bank, positioning statements. **Read-only** to the system. |
 | `${JOBSEARCH_DIR}` | Your search state — the ranked queue, application tracker, drafted resumes and cover letters, contact lists, interview prep, and your `priorities.md`. |
 
+The most sensitive material the loop produces lives under `${JOBSEARCH_DIR}/interview-prep/`:
+your mock-interview transcripts, the per-session turn-logs in `interview-prep/session-logs/`, the
+`practice-log.md` of how you actually performed, and `interview-prep/outcome-calibration.md` (what
+real interviews told you). These are raw and personal. They stay on your machine, and `.gitignore`
+gives them extra coverage (below).
+
 Your `config.json` (name, target role, folder paths, filters) also stays local.
 
 ## What `.gitignore` protects
@@ -31,10 +37,19 @@ Your `config.json` (name, target role, folder paths, filters) also stays local.
 The repo ships a `.gitignore` that keeps your private data out of git. It excludes:
 
 ```gitignore
-config.json      # your name, paths, filters
-job-search/      # all search state generated from your real search
-work-history/    # your career evidence
+config.json              # your name, paths, filters
+job-search/              # all search state generated from your real search
+work-history/            # your career evidence
+
+# Mock-interview runtime artifacts — extra coverage for the sensitive stuff
+**/session-logs/         # per-session turn-logs
+**/*-transcript.md       # mock-interview transcripts
+**/*-LIVE-transcript.md  # live-build round transcripts
 ```
+
+The `job-search/` line already ignores `interview-prep/` and everything under it. The
+`session-logs/` and `*-transcript.md` patterns are belt-and-suspenders: they protect those
+artifacts even if you relocate your search data inside the repo.
 
 It deliberately **keeps** `templates/**` — the example-filled blank files the repo ships with —
 so the public template stays useful while your real data is ignored. Secrets patterns
@@ -43,16 +58,17 @@ so the public template stays useful while your real data is ignored. Secrets pat
 **Verify it yourself.** From your clone:
 
 ```bash
-git status --porcelain          # your config.json and data folders should NOT appear
-git check-ignore config.json    # should print: config.json
+git status --porcelain                       # your config.json and data folders should NOT appear
+git check-ignore config.json                 # should print: config.json
+git check-ignore job-search/interview-prep/session-logs/x-turnlog.md  # should print the path
 ```
 
-If `config.json`, `job-search/`, or `work-history/` ever show up in `git status`, stop and
-check your `.gitignore` before committing.
+If `config.json`, `job-search/`, `work-history/`, or any interview transcript ever shows up in
+`git status`, stop and check your `.gitignore` before committing.
 
 ## The Chrome and Gmail integrations store no credentials
 
-The LinkedIn pull (`/job-search-pull`) and Gmail job-alert mining (`/job-search-source`) work
+The LinkedIn pull (`/job-search-pull`) and Gmail job-alert mining (`/job-search-discover`) work
 through Claude Code's **built-in integrations**, using sessions you're **already logged into**:
 
 - **Chrome** — the system drives your existing logged-in LinkedIn tab. It does not ask for, see,

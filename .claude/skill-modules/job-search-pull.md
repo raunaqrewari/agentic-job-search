@@ -52,7 +52,7 @@ Before touching LinkedIn, sync `applications/tracker.md` with what's in your Gma
    ```
 3. `mcp__chrome-devtools__navigate_page` to that URL; `wait_for "Search results"`; `take_snapshot`.
 4. Scan the result list for new messages since the `Applied` date. Look for state-change signals in the snippet:
-   - Confirmation arrived (verifies status `applied` is correct, or upgrades `drafting` if you applied outside this agent): "Thank you for applying," "application received."
+   - Confirmation arrived (verifies status `applied` is correct): "Thank you for applying," "application received."
    - Screen invite: "schedule a call," "we'd like to chat," "next steps," "recruiter conversation."
    - Onsite invite: "onsite," "in-person interview," "virtual onsite."
    - Rejection: "unfortunately," "not moving forward," "decided not to," "after careful consideration."
@@ -166,7 +166,7 @@ Append new rows to `queue.md` with `Pulled = today`, blank `★`, blank `Rank` /
 ## Step 7 — LinkedIn search for new roles (skip if `--no-search`)
 
 **Note on coverage hierarchy:**
-- LinkedIn's own daily saved-search emails (Module 0 of `/job-search inbound`) cover ~80% of the role-discovery work this Step does. If your saved-searches are firing, `/job-search inbound` adds them to `queue.md` automatically.
+- LinkedIn's own daily saved-search emails (Step 2 of `/job-search-discover`) cover ~80% of the role-discovery work this Step does. If your saved-searches are firing, `/job-search-discover` adds them to `queue.md` automatically.
 - This Step 7 is the *agent-driven supplement* — queries in `priorities.md` may have evolved beyond the saved-searches, or one-off keyword pulls you ask for.
 - A LinkedIn Jobs Search Export tool (deferred) will eventually replace this Step with clean, paginated, sponsored-free results.
 
@@ -371,11 +371,3 @@ If priorities.md got a meaningful update, flag it: *"priorities.md learned a new
 - **Save button missing or disabled** (role expired): skip and note in report. Don't fail the pull.
 - **priorities.md edited by the user between pulls:** read the new version; the agent's Step 9 update layers on top.
 
-
----
-
-## Final step — Field-notes trigger check
-
-Before returning to the user, run the canonical field-notes trigger procedure documented at [`${JOBSEARCH_DIR}/field-notes.md` → "How modules invoke the trigger system"](${JOBSEARCH_DIR}/field-notes.md#how-modules-invoke-the-trigger-system-canonical--referenced-from-skills).
-
-In short: check the 5 trigger conditions; if any fired clearly, pre-draft the entry, ask the user the 60-sec-pitch question, append (or log to Skipped pauses on `skip` reply). Single ask per run, max. Never blocks the main work — this is the very last step after the run summary is delivered.

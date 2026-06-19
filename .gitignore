@@ -11,6 +11,13 @@ work-history/
 !templates/
 !templates/**
 
+# Mock-interview runtime artifacts (transient transcripts / per-session logs)
+# Belt-and-suspenders: the job-search/ user dir is already ignored above; these
+# also cover anyone who relocates their search data inside the repo.
+**/session-logs/
+**/*-LIVE-transcript.md
+**/*-transcript.md
+
 # Claude Code per-user local settings (may contain absolute home paths)
 .claude/settings.local.json
 

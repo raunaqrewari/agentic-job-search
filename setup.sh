@@ -82,7 +82,6 @@ cyan "Scaffolding your folders from templates/…"
 # --- Job-search state ---
 copy_template "$REPO_DIR/templates/job-search/priorities.example.md"  "$JS_EXPANDED/priorities.md"
 copy_template "$REPO_DIR/templates/job-search/discovery.example.md"   "$JS_EXPANDED/discovery.md"
-copy_template "$REPO_DIR/templates/job-search/field-notes.example.md" "$JS_EXPANDED/field-notes.md"
 copy_template "$REPO_DIR/templates/job-search/_tools/render-resume.sh" "$JS_EXPANDED/_tools/render-resume.sh" "+x"
 copy_template "$REPO_DIR/templates/job-search/_tools/render-cover.sh"  "$JS_EXPANDED/_tools/render-cover.sh"  "+x"
 copy_template "$REPO_DIR/templates/job-search/interview-prep/frameworks-and-questions.example.md" "$JS_EXPANDED/interview-prep/frameworks-and-questions.md"
@@ -90,8 +89,18 @@ copy_template "$REPO_DIR/templates/job-search/interview-prep/essentials.example.
 copy_template "$REPO_DIR/templates/job-search/interview-prep/practice-log.example.md"             "$JS_EXPANDED/interview-prep/practice-log.md"
 copy_template "$REPO_DIR/templates/job-search/interview-prep/curriculum.example.md"               "$JS_EXPANDED/interview-prep/curriculum.md"
 copy_template "$REPO_DIR/templates/job-search/interview-prep/talking-points.example.md"           "$JS_EXPANDED/interview-prep/talking-points.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/competency-map.example.md"           "$JS_EXPANDED/interview-prep/competency-map.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-panel.example.md"     "$JS_EXPANDED/interview-prep/mock-interview-panel.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-rubrics.example.md"   "$JS_EXPANDED/interview-prep/mock-interview-rubrics.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank-axis1-product-sense.example.md" "$JS_EXPANDED/interview-prep/mock-interview-bank-axis1-product-sense.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank-axis1-analytics.example.md"     "$JS_EXPANDED/interview-prep/mock-interview-bank-axis1-analytics.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank-axis2.example.md"               "$JS_EXPANDED/interview-prep/mock-interview-bank-axis2.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank-axis3.example.md"               "$JS_EXPANDED/interview-prep/mock-interview-bank-axis3.md"
+copy_template "$REPO_DIR/templates/job-search/interview-prep/outcome-calibration.example.md"      "$JS_EXPANDED/interview-prep/outcome-calibration.md"
 
 # --- Career evidence (read-only source for drafts) ---
+# seed.md is the 10-min start; the rest of the bank fills in via the mock/capture loop.
+copy_template "$REPO_DIR/templates/work-history/seed.example.md"                  "$WH_EXPANDED/seed.md"
 copy_template "$REPO_DIR/templates/work-history/README.example.md"                "$WH_EXPANDED/README.md"
 copy_template "$REPO_DIR/templates/work-history/resume-master.example.md"         "$WH_EXPANDED/resume-master.md"
 copy_template "$REPO_DIR/templates/work-history/career-timeline.example.md"       "$WH_EXPANDED/career-timeline.md"
@@ -109,7 +118,6 @@ seed_empty() { # seed_empty <dest> <heading>
 }
 seed_empty "$JS_EXPANDED/queue.md"                 "# Queue"
 seed_empty "$JS_EXPANDED/saved-jobs-raw.md"        "# Saved-jobs raw log"
-seed_empty "$JS_EXPANDED/inbound.md"               "# Inbound"
 seed_empty "$JS_EXPANDED/todos.md"                 "# Todos"
 seed_empty "$JS_EXPANDED/applications/tracker.md"  "# Application Tracker"
 seed_empty "$JS_EXPANDED/networking/warm-intros.md" "# Warm intros"
@@ -129,13 +137,13 @@ fi
 echo
 cyan "── Done. Next steps ──"
 cat <<NEXT
-  1. Fill in your career evidence:  $WH_EXPANDED/resume-master.md
-                                    $WH_EXPANDED/synthesis/positioning.md
-                                    $WH_EXPANDED/career-timeline.md  (+ stories/, chapters/)
-  2. Set your priorities/filters:   $JS_EXPANDED/priorities.md
+  1. Fill the 10-min seed (that's all you need to start):  $WH_EXPANDED/seed.md
+  2. Set your priorities/filters:                          $JS_EXPANDED/priorities.md
   3. (For DOCX/PDF output) install:  pandoc + a PDF engine (weasyprint or basictex)
-  4. In Claude Code, run your first discovery:  /job-search-source   (or /job-search-pull)
-  5. Then draft materials for a role:           /job-search-draft
+  4. In Claude Code, run your first discovery:  /job-search-discover   (or /job-search-pull)
+  5. Draft materials for a role:                /job-search-draft
+  6. Then grow your bank by practicing:         /mock-interview
 
-  Full walkthrough → docs/QUICKSTART.md
+  The rest of work-history/ fills in as you go — every mock + real interview captures
+  what you say and writes it back. Full walkthrough → docs/QUICKSTART.md
 NEXT
