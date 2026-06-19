@@ -17,7 +17,7 @@ It uses Chrome (chrome-devtools MCP) **once per session** to refresh DM-history 
 1. **No artifact set without a `✎ DRAFTED` queue annotation.** Every (resume + cover + contacts + outreach) bundle MUST be paired with a `✎ DRAFTED` mark on its `queue.md` row in the same turn (Step 3g). Do NOT create a tracker row at draft time — that happens on `/job-search-track applied`. If you can't annotate the queue row, don't write the bundle.
 2. **Read-only on work-history.** Never edit anything under `${WORKHISTORY_DIR}/`.
 3. **One role at a time.** Process sequentially, not in parallel. Checkpoint after each: ask *"continue to next?"* before proceeding.
-4. **No resume is "done" until the Judge has run.** Step 3b.8 (Judge pass via `resume-judge.md`) MUST execute for every resume, and its **scorecard MUST appear in the per-role report (3i)**. If the scorecard is absent from the report, the role is not complete — go back and run it. This is the standout gate; it is not optional and is not gated by any flag.
+4. **No resume is "done" until the Judge has run.** Step 3b.8 (Judge pass via `resume-judge.md`) MUST execute for every resume; its **scorecard MUST appear in the per-role report (3i) AND be persisted to `resume/<slug>-judge.md`**. If the scorecard is absent, the role is not complete — go back and run it. This is the standout gate; it is not optional and is not gated by any flag.
 
 ## Flags
 
@@ -52,6 +52,7 @@ Wait for confirmation. Honor skips.
 In one batched tool call, read these once for the whole session:
 
 1. **`${WORKHISTORY_DIR}/resume-master.md`** — the bullet bank, skills bank, contact, education. The primary source for resume rendering (replaces ad-hoc Layer 2 extraction).
+1a. **`${WORKHISTORY_DIR}/seed.md`** — the onboarding seed (career skeleton + raw wins + positioning sentence + the candidate's real name/city/email if present). **Cold-start fallback:** when `resume-master.md` is still the scaffolded example (no real bullets yet — the candidate hasn't run `/job-search-intake` or any `/mock-interview` yet), draw the resume's raw material and contact facts from `seed.md` instead, and flag everything not covered as `[NEED]`. Never fabricate a city/tenure/date that's in neither `resume-master.md` nor `seed.md` — if it's absent, write `[NEED: …]`. (Best path for a real bank: run `/job-search-intake` on existing docs first.)
 2. `${WORKHISTORY_DIR}/career-timeline.md`
 3. `${WORKHISTORY_DIR}/synthesis/positioning.md` — positioning statements A–H (SSOT for positioning; openers + cover framings).
 4. `${WORKHISTORY_DIR}/synthesis/peer-quotes.md` — peer-quote pool (for reference asks / interview prep only; NEVER rendered into resume or cover — see authoring rules).
@@ -214,6 +215,8 @@ If any required keyword is missing or the length is off, edit the per-role markd
 
 **Step 3b.8 — Judge pass (generate → evaluate → revise).** This is the standout gate; do NOT skip it. Run the rendered resume through the rubric at `.claude/skill-modules/resume-judge.md`: score the 6 criteria (impact/layman-clarity, JD-match, relevance, **differentiation**, honesty, scan/format) PASS/FAIL **plus the per-bullet sweep and per-section checklist**, **rewrite only the FAILs**, re-render, and re-judge once (cap 2 iterations; log residual FAILs honestly, never fake a pass). Pull only from `resume-master.md` / work-history — never fabricate; surface `[NEED: …]` gaps to the user instead. Report the scorecard in the per-role output. (Pattern borrowed from OSS generate→judge tailoring loops + JD-match scoring; it's what separates a tailored resume from a generic one.)
 
+**Persist the scorecard (REQUIRED — for auditability):** the per-role report (3i) is ephemeral, so also **write the final scorecard to `${JOBSEARCH_DIR}/resume/<company-slug>-<role-slug>-judge.md`** — the full 6-criterion table + the per-bullet sweep + per-section checklist + residual `[NEED]`s + which iteration passed. This is the durable record a reviewer (or `qa`) can re-read; without it, "the Judge ran" is unverifiable after the session.
+
 ### 3c. Write the cover letter (skip if `--no-cover`)
 
 **Cover letters are PDF-only. Author in `.md` (transient), render to PDF, then delete the `.md`.** Final deliverable = `<slug>.pdf`; never leave a cover `.md` behind.
@@ -236,12 +239,14 @@ Write to (transient): `${JOBSEARCH_DIR}/cover-letters/<company-slug>-<role-slug>
 — {Your Name}
 ```
 
-**Then render to PDF + delete the `.md`** (the PDF is the only kept artifact):
+**Then render to PDF — and only delete the `.md` if the PDF actually rendered:**
 ```bash
 ${JOBSEARCH_DIR}/_tools/render-cover.sh ${JOBSEARCH_DIR}/cover-letters/<slug>.md \
   && rm -f ${JOBSEARCH_DIR}/cover-letters/<slug>.md
 ```
-`render-cover.sh` prepends a letterhead (name + email + LinkedIn — **NO phone**), strips the `# Cover Letter` H1 + HTML-comment metadata, and writes `<slug>.pdf`. Report the cover artifact as the **`.pdf`** in 3i, not the `.md`.
+`render-cover.sh` prepends a letterhead (name + email + LinkedIn — **NO phone**), strips the `# Cover Letter` H1 + HTML-comment metadata, and writes `<slug>.pdf`.
+
+**Render-failure handling (do NOT over-report):** `render-cover.sh` exits non-zero if **pandoc or a PDF engine is missing** (covers are PDF-only). The `&&` means a failed render leaves the `.md` in place — correct. **If the PDF did not render, do NOT report the cover as staged/done.** Confirm the `.pdf` exists (`test -f <slug>.pdf`) before counting it; if it's absent, report the cover line in 3i as `cover: NOT rendered — install pandoc + a PDF engine, then re-run render-cover.sh (.md kept at …)` and reflect that in the tracker/queue note. Report the cover artifact as the **`.pdf`** in 3i only when it exists.
 
 ### 3d. Build the contacts list
 
@@ -465,7 +470,7 @@ No queue deletion at draft time. The row leaves `queue.md` only when `/job-searc
   cover:     job-search/cover-letters/{slug}.md
   contacts:  job-search/networking/contacts-{slug}.md ({N} contacts: T1={N1}, T2={N2}, T3={N3})
   outreach:  job-search/networking/outreach-{slug}.md ({N} messages)
-  judge:     {JD-match X/Y} | 6-criteria {n PASS / n FAIL} | rewrites: {what changed} | residual: {[NEED]s or "none"}   ← REQUIRED (invariant 4); if this line is missing, the role isn't done
+  judge:     {JD-match X/Y} | 6-criteria {n PASS / n FAIL} | rewrites: {what changed} | residual: {[NEED]s or "none"} | saved: resume/{slug}-judge.md   ← REQUIRED (invariant 4); if this line is missing, the role isn't done
   queue:     row marked `✎ DRAFTED` (stays in queue; apply → /job-search-track)
   {story-reuse warning if any}
   {sparse-coverage note if from 3d}

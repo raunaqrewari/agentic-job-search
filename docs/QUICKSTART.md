@@ -73,6 +73,14 @@ The rest of `work-history/` — the full `resume-master.md` bullet bank, `storie
 the `positioning.md` A–I statements — starts as scaffolded examples and **fills in as you go**
 (Step 6). Don't fill them now.
 
+> **Faster on-ramp — recommended if you have them.** Drop documents you already have (old
+> resumes, performance reviews, brag docs, a LinkedIn export) into `${WORKHISTORY_DIR}/source-docs/`
+> and run **`/job-search-intake`**. It extracts the real evidence — your timeline, resume bullets,
+> chapters, your real name/city/email, even stories from reviews — into your bank, so your *first*
+> draft (Step 5) is backed by real material instead of placeholders. It only extracts what's in the
+> docs (gaps become `[NEED]`), never fabricates, and your docs stay local + gitignored. The seed is
+> the minimum; intake is the accelerator — do either or both.
+
 **✓ What good looks like**
 
 `seed.md` has your real career skeleton, 3–5 honest one-line wins, and one positioning sentence.

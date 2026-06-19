@@ -52,6 +52,7 @@ The product is one loop — **discover → rank → tailor → track → prep �
 
 | Command | Stage | What it does | Frequency |
 |---|---|---|---|
+| `/job-search-intake` | onboarding | Ingest existing docs (old resumes, perf reviews, brag docs) → pre-build your evidence bank | once, at start |
 | `/job-search-discover` | discover + rank | Sweep (Gmail digests + web + ATS) → ranked queue + daily apply slate | daily (automatable) |
 | `/job-search-pull` | discover + rank | Interactive LinkedIn pull + learning-signal update | 2–3×/week |
 | `/job-search-draft` | tailor | Draft resume + cover + contacts + outreach behind the Judge gate | on demand |
