@@ -47,8 +47,9 @@ If an item is ambiguous, default to (B) — only treat something as (A) if you c
 
 For each (A) item, run the full EAGER fan-out **behind ONE confirmed diff** — present the whole chain below as a single reviewable change, then write only after the user confirms. The chain, in order:
 
-1. **Enrich the chapter** — add the new detail to the right `${WORKHISTORY_DIR}/chapters/YYYY-*.md`, marking any still-missing specifics as `[NEED YOUR INPUT: ...]`.
-2. **Story** — create/extend the relevant `${WORKHISTORY_DIR}/stories/NN-*.md` using the gold-standard header convention; if it's a brand-new story, take the next NN.
+0. **First-real-capture cleanup (fresh bank only).** Before writing, check whether the bank is still all-scaffolded examples: `${WORKHISTORY_DIR}/stories/` holds only `01-example-story.md` AND the `stories/README.md` coverage table is all-`<EXAMPLE>`/placeholder rows. If so, this is the user's first real capture — **include in the same diff**: delete `01-example-story.md`, clear the example coverage rows (leave the table header + legend), and start the user's real story at `01` (not `02`). This keeps the coverage table an honest progress bar from row one instead of mixing real material with fictional residue. (If the bank already has real content, skip this — never touch the user's real rows.)
+1. **Enrich the chapter** — add the new detail to the right `${WORKHISTORY_DIR}/chapters/YYYY-*.md`, marking any still-missing specifics as `[NEED YOUR INPUT: ...]`. (On a fresh bank, the scaffolded `2024-example-chapter.md` is likewise example residue — replace it with the real chapter rather than appending to it.)
+2. **Story** — create/extend the relevant `${WORKHISTORY_DIR}/stories/NN-*.md` using the gold-standard header convention; if it's a brand-new story, take the next NN (the next free number after cleanup — `01` on a freshly-cleared bank).
 3. **Flip the coverage row** — in `${WORKHISTORY_DIR}/stories/README.md`, mark the served competency row(s) and link the file. **Never flip `✅ → ❌`.** Pattern-match conservatively; partial coverage stays partial.
 4. **Resume bullet(s)** — add ATS-clean tagged bullet(s) to `${WORKHISTORY_DIR}/resume-master.md`.
 5. **Talking-points line** — backfill the ~20s line in `${JOBSEARCH_DIR}/interview-prep/talking-points.md`.

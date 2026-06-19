@@ -118,7 +118,6 @@ seed_empty() { # seed_empty <dest> <heading>
 }
 seed_empty "$JS_EXPANDED/queue.md"                 "# Queue"
 seed_empty "$JS_EXPANDED/saved-jobs-raw.md"        "# Saved-jobs raw log"
-seed_empty "$JS_EXPANDED/inbound.md"               "# Inbound"
 seed_empty "$JS_EXPANDED/todos.md"                 "# Todos"
 seed_empty "$JS_EXPANDED/applications/tracker.md"  "# Application Tracker"
 seed_empty "$JS_EXPANDED/networking/warm-intros.md" "# Warm intros"
