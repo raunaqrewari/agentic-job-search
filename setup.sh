@@ -99,8 +99,10 @@ copy_template "$REPO_DIR/templates/job-search/interview-prep/mock-interview-bank
 copy_template "$REPO_DIR/templates/job-search/interview-prep/outcome-calibration.example.md"      "$JS_EXPANDED/interview-prep/outcome-calibration.md"
 
 # --- Career evidence (read-only source for drafts) ---
-# seed.md is the 10-min start; the rest of the bank fills in via the mock/capture loop.
+# seed.md is the 10-min start; source-docs/ is the doc-ingest on-ramp; the rest of
+# the bank fills in via /job-search-intake and the mock/capture loop.
 copy_template "$REPO_DIR/templates/work-history/seed.example.md"                  "$WH_EXPANDED/seed.md"
+copy_template "$REPO_DIR/templates/work-history/source-docs/README.example.md"    "$WH_EXPANDED/source-docs/README.md"
 copy_template "$REPO_DIR/templates/work-history/README.example.md"                "$WH_EXPANDED/README.md"
 copy_template "$REPO_DIR/templates/work-history/resume-master.example.md"         "$WH_EXPANDED/resume-master.md"
 copy_template "$REPO_DIR/templates/work-history/career-timeline.example.md"       "$WH_EXPANDED/career-timeline.md"

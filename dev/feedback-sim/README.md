@@ -24,4 +24,4 @@ The loop is LLM-driven end-to-end (`discover → rank → tailor → track → p
 - **Cost**: a per-stage token table (every stage is a spawned agent → `subagent_tokens` per call).
 
 ## Shape borrowed from
-Kindrd's eval pattern: persona-in-context + a QA agent that walks user journeys + a small versioned rubric, with the automated runner deferred. See `harness.md` for the cast and the token-economy levers proven in the first run (`runs/2026-06-19-john-ai-pm.md`).
+A lightweight eval pattern: persona-in-context + a QA agent that walks user journeys + a small versioned rubric, with the automated runner deferred. See `harness.md` for the cast and the token-economy levers proven in the first run (`runs/2026-06-19-john-ai-pm.md`).
