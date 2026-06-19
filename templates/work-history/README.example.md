@@ -37,7 +37,7 @@ This folder (`${WORKHISTORY_DIR}/`) is the **career-evidence corpus**: the raw a
 4. Reads `chapters/YYYY-*.md` on demand only when `resume-master.md` lacks bullets for a role's competency tags.
 5. **Never** pulls a `peer-quotes.md` quote into a resume or cover (authoring rule).
 
-**Prep (`/job-search prep`):**
+**Prep (`/job-search-prep`):**
 1. Pulls the `## About Me` pitch from `synthesis/positioning.md` (lightly tailored, not regenerated).
 2. Reads `stories/README.md` coverage table first, then the 3 best-matched `stories/NN-*.md` files for the STAR shortlist.
 3. May cite `peer-quotes.md` as backing evidence in product/exec case prep — for the *spoken* answer, still never rendered into a written first-person artifact.

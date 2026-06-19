@@ -1,13 +1,14 @@
 # Customization
 
 The whole system is plain-text files you own. Adapt it by editing them — no code changes
-needed. This guide covers the four things people tune most, in rough order of impact:
+needed. This guide covers the things people tune most, in rough order of impact:
 
 1. [`config.json` — paths, filters, domains, bands](#1-configjson)
 2. [`priorities.md` — the tier-gate and rank weights](#2-prioritiesmd-tier-gate--rank)
 3. [`discovery.md` — what the daily sweep searches](#discovery-queries)
 4. [Your positioning statements](#3-positioning-statements)
-5. [Automating the daily sweep](#automating-the-daily-sweep)
+5. [Customizing the interview panel](#customizing-the-interview-panel)
+6. [Automating the daily sweep](#automating-the-daily-sweep)
 
 New here? Start with the [Quickstart](QUICKSTART.md) first. Paths below use the
 `${JOBSEARCH_DIR}` / `${WORKHISTORY_DIR}` convention — both resolve from `config.json`.
@@ -71,7 +72,7 @@ in one of these domains lands in the top tier. List only what you can defend in 
 not the tier. Raise a weight to see more of that kind of role near the top.
 
 **Integrations.** Set either to `false` to turn off that half. With `use_gmail_alerts: false`,
-`/job-search-source` runs web/ATS only. With `use_linkedin_chrome: false`, skip `/job-search-pull`.
+`/job-search-discover` runs web/ATS only. With `use_linkedin_chrome: false`, skip `/job-search-pull`.
 
 > Keep `priorities.md` in sync with `config.json`. `config.json` is the seed; `priorities.md` is
 > the living version the agent reads and evolves. If you change a hard filter or domain, change it
@@ -122,7 +123,7 @@ when your taste shifts. The ranker follows.
 
 ## Discovery queries
 
-`discovery.md` (in `${JOBSEARCH_DIR}`) holds the query set `/job-search-source` runs. It's
+`discovery.md` (in `${JOBSEARCH_DIR}`) holds the query set `/job-search-discover` runs. It's
 **role-first**: queries are built from *role attributes* — titles × differentiator keywords ×
 hard-filter facets — not from a list of companies. It also includes a generic ATS liveness check
 across Greenhouse, Ashby, Lever, Workable, SmartRecruiters, and Workday.
@@ -145,30 +146,90 @@ Rules of thumb:
 - Keep queries role-attribute-based. If you find yourself listing company names, that signal
   belongs in your save/skip behavior, not the query set.
 
-After editing, re-run `/job-search-source` and check `queue.md`.
+After editing, re-run `/job-search-discover` and check `queue.md`.
 
 ---
 
 ## 3. Positioning statements
 
-Positioning statements live in `${WORKHISTORY_DIR}` and the drafter labels them A–H. Each is a
-short paragraph framing you for one *kind* of role. `/job-search-draft` reads the JD and picks the
-statement that fits, then builds the resume around it.
+Positioning statements live in `${WORKHISTORY_DIR}/positioning.md` and the drafter labels them
+A–I. Each is a short paragraph framing you for one *kind* of role. `/job-search-draft` reads the
+JD and picks the statement that fits, then builds the resume around it.
 
-Write one per angle you want to compete for. For example:
+You don't write all nine up front. The [seed](../templates/work-history/seed.example.md) asks for
+**one** positioning sentence — that becomes statement **A**. The rest (B–I) get written *for* you
+by `interview-capture` as new domains surface in `/mock-interview` and real-interview debriefs.
+The bank grows from being interviewed on it, not from a blank page.
+
+You can still hand-write a statement any time you want to compete for an angle the loop hasn't
+surfaced yet. For example:
 
 - **A — 0-to-1 builder:** lead with shipping new products from nothing.
 - **B — senior domain expert:** lead with depth in a specific domain.
 - **C — scale / platform:** lead with systems used by large internal audiences.
 
-Keep each statement honest and specific — it sets the frame for the whole resume. Two or three
-distinct angles is plenty to start; add more as you notice patterns in the roles you want.
+Keep each statement honest and specific — it sets the frame for the whole resume.
+
+---
+
+## Customizing the interview panel
+
+`setup.sh` scaffolds a full mock-interview system under `${JOBSEARCH_DIR}/interview-prep/`:
+four blind interviewer agents, a competency map, the panel spec, scoring rubrics, and question
+banks. `/mock-interview` runs a blind interviewer against it; `interview-capture` writes what
+surfaces back into your bank. Three things are worth tuning.
+
+### The competency map
+
+`interview-prep/competency-map.md` is the single source of truth for *what to prep against* — the
+prep audit, curriculum, stories index, and talking-points all read from it. It ships as a
+**skeleton**, opinionated toward an AI-native PM role: four axes (classical PM craft, behavioral,
+AI-native craft, code/shipping fluency), competency rows with stable IDs (1.1, 3.2, …), and an
+H/M/L weight scheme.
+
+You maintain it by hand. Adapt it to your discipline:
+
+- **Different discipline?** Rework the axes. The structure — axes → weighted rows with IDs — is
+  what matters, not the AI-PM taxonomy. Keep the IDs stable; the banks and coverage table
+  reference them.
+- **A target JD emphasizes something you don't track?** Add a row, or bump a weight. Weights are
+  the dial that decides what `/mock-interview` drills first.
+- Keep the structure and weights **candidate-agnostic**; put your own evidence and coverage in the
+  cells.
+
+### The four interviewers
+
+The panel (`interview-prep/mock-interview-panel.md`) maps each axis to its own blind interviewer
+agent, with no gaps and no double-coverage:
+
+- `ai-pm-interviewer` — Axis 3 (AI-native craft) + the technical Axis-4 rows.
+- `behavioral-pm-interviewer` — Axis 2 (behavioral/leadership) + the leadership-flavored Axis-1
+  rows; doubles as the hiring-manager fit round.
+- `product-sense-pm-interviewer` — Axis 1 product sense (JTBD, prioritization, strategy, execution).
+- `product-analytics-pm-interviewer` — Axis 1 analytics (metric design + analytics cases).
+
+The interviewers stay **blind** — they never read your prep, so their questions can't be gamed.
+If you change which axes exist, update this map so every competency still has exactly one owner.
+
+### The question banks
+
+Each interviewer owns one bank (`mock-interview-bank-axis*.md`) and **self-grows it** — adding and
+refining questions from web research and post-session reflection, logged in that bank's changelog.
+The banks are **candidate-agnostic**: pure domain question sets, never tuned to your gaps. (The
+candidate-specific tuning happens on the *prep* side, via `interview-capture` — never in the banks.)
+You can seed a bank with questions you've actually been asked; keep them generic, not personal.
+
+### Adding or swapping an interviewer
+
+To cover a new discipline, drop a new agent file in `.claude/agents/` modeled on an existing
+`*-interviewer.md`, give it an axis to own, and add a row to the panel map. To retire one, remove
+its agent and its row, and reassign its competencies so coverage stays complete.
 
 ---
 
 ## Automating the daily sweep
 
-`/job-search-source` is designed to run unattended. Schedule it so a fresh, ranked queue is
+`/job-search-discover` is designed to run unattended. Schedule it so a fresh, ranked queue is
 waiting each morning. It never touches Chrome, so it's safe to run headless.
 
 ### macOS (`launchd`)
@@ -186,7 +247,7 @@ Create `~/Library/LaunchAgents/com.example.source-jobs.plist`:
   <array>
     <string>/bin/zsh</string>
     <string>-lc</string>
-    <string>cd /path/to/agentic-job-search &amp;&amp; claude -p "/job-search-source"</string>
+    <string>cd /path/to/agentic-job-search &amp;&amp; claude -p "/job-search-discover"</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
@@ -202,7 +263,7 @@ Load it:
 launchctl load ~/Library/LaunchAgents/com.example.source-jobs.plist
 ```
 
-This runs `/job-search-source` headless every day at 6:00am. Logs land in `/tmp/source-jobs.log`.
+This runs `/job-search-discover` headless every day at 6:00am. Logs land in `/tmp/source-jobs.log`.
 
 ### Linux (`cron`)
 
@@ -213,7 +274,7 @@ crontab -e
 Add a line to run it daily at 6:00am:
 
 ```cron
-0 6 * * * cd /path/to/agentic-job-search && claude -p "/job-search-source" >> /tmp/source-jobs.log 2>&1
+0 6 * * * cd /path/to/agentic-job-search && claude -p "/job-search-discover" >> /tmp/source-jobs.log 2>&1
 ```
 
 Either way, replace `/path/to/agentic-job-search` with your clone's absolute path. Leave
