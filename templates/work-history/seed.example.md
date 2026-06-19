@@ -1,6 +1,8 @@
 # Seed — the 10-minute start
 
 > **TEMPLATE.** Fill in the four things below and you're ready to run the loop. **You do NOT need to write your whole work history up front.** The rest of `work-history/` (the full `resume-master.md` bullet bank, `stories/`, `chapters/`, the `positioning.md` A–I statements) starts as scaffolded examples and **fills in as you go** — every `/mock-interview` and real-interview debrief captures what you say and writes it back here. This file is just the spark.
+>
+> **Faster on-ramp (recommended if you have them):** drop existing docs — old resumes, performance reviews, brag docs, a LinkedIn export — into `source-docs/` and run **`/job-search-intake`**. It extracts the real evidence (timeline, bullets, chapters, your real name/city, even stories from reviews) into your bank, so your *first* draft is backed by real material. The seed below is the minimum; intake is the accelerator. Do either or both.
 
 ## How the bank builds itself (read this once)
 

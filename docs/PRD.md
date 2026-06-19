@@ -35,8 +35,8 @@ A senior job search is a second full-time job, and every stage leaks effort:
 
 The old cliff ("write 20+ bullets + positioning up front") is replaced by a **minimal seed** + a loop that backfills the bank:
 
-- **Seed (~10 min):** career skeleton (companies/titles/dates), 3–5 raw one-line wins, one positioning sentence, and `priorities.md` Current focus. Everything else starts structured-but-empty.
-- **First session works anyway:** discover/rank need only the seed; the first draft is rougher and the **Judge honestly flags `[NEED: …]`** rather than fabricating; `/mock-interview` lets you *talk* (low friction) and `interview-capture` writes what surfaces into chapters → stories → coverage row → resume bullets → talking-points → positioning.
+- **Two on-ramps (do either or both):** (a) the **seed (~10 min)** — career skeleton, 3–5 raw wins, one positioning sentence, `priorities.md` Current focus; or (b) **`/job-search-intake`** — drop existing docs (old resumes, perf reviews, brag docs, LinkedIn export) in `work-history/source-docs/` and it extracts the real evidence (timeline, bullets, chapters, real contact facts, stories from reviews) into the bank. Intake gives the first draft real material immediately; the seed is the zero-docs minimum. Both extract-only, never fabricate.
+- **First session works anyway:** discover/rank need only the seed; the first draft draws from the bank (or, on a cold bank, the seed) and the **Judge honestly flags `[NEED: …]`** rather than fabricating; `/mock-interview` lets you *talk* (low friction) and `interview-capture` writes what surfaces into chapters → stories → coverage row → resume bullets → talking-points → positioning.
 - **The coverage table is the progress bar.** After ~5–8 sessions the bank is richer than anyone writes by hand — and every entry is defensible, because it came from being interviewed on it.
 
 ## 4. Tracking model (self-contained, no daemon)
