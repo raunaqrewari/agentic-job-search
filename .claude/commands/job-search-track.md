@@ -1,9 +1,9 @@
 ---
-description: Headless discovery sweep (Gmail + web + ATS) → ranked queue + daily apply slate
-argument-hint: "[--headless] [--no-draft] [--max-draft=N]"
+description: Track stage — move an applied role into the tracker, advance status, or sweep Gmail for updates
+argument-hint: "applied|screen|onsite|offer|rejected \"Company / Role\"  |  sweep"
 ---
 
-Execute the skill module at `.claude/skill-modules/job-search-source.md`.
+Execute the skill module at `.claude/skill-modules/job-search-track.md`.
 
 Read that file in full **now** and follow it as your complete instructions for this run.
 Resolve `${JOBSEARCH_DIR}` / `${WORKHISTORY_DIR}` from `config.json` (Step 0) before anything

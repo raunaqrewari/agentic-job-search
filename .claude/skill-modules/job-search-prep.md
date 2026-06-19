@@ -2,7 +2,7 @@
 description: Generate interview prep for a specific role — pulls JD, company research, behavioral story matches, product-sense exercise, and questions to ask. Triggered manually or auto-flagged from the morning brief when tracker status moves to `screen` or `onsite`.
 ---
 
-You are running `/job-search prep` — the interview prep generator. Today's date is in your system context.
+You are running `/job-search-prep` — the interview prep generator. Today's date is in your system context.
 
 This command runs **interactively**. Chrome MCP use is **optional** (only for JD refetch + company news scrape). If Chrome is unavailable, fall back to local data.
 
@@ -12,7 +12,7 @@ Resolve `${JOBSEARCH_DIR}` and `${WORKHISTORY_DIR}` from `config.json` (`paths.j
 
 ## Invocation
 
-`/job-search prep "Company / Role" [--round screen|onsite|hm|product|exec|behavioral] [--no-chrome]`
+`/job-search-prep "Company / Role" [--round screen|onsite|hm|product|exec|behavioral] [--no-chrome]`
 
 - **Default round** is inferred from tracker status: `screen` if status is `screen`, `onsite` if status is `onsite`.
 - `--no-chrome` → skip the Chrome steps (work from local data only).
@@ -98,8 +98,8 @@ Pick the **top 3 stories** that pair best with this role's JD. Note any gap: if 
 Produce two reusable sections. A small **fan-out workflow** works well here (research the company + the role in parallel, then synthesize the overlap against the corpus), but plain sequential WebSearch/WebFetch is fine for a quick prep.
 
 1. **Company + role-work context** — WebSearch/WebFetch the company (no Chrome needed): what it sells (product pillars), business model, **where the JD's specific product area + its core mechanic fit** (the cost driver / key lever for that surface), recent strategic direction, and the competitive frame. Plus what a PM *at this level* owns and is evaluated on. Distill to ~250 words; flag any unverified figure.
-2. **Overlap map — drill vs. learn** — map the corpus (`positioning.md` incl. About Me + statements, `stories/README.md`, your master bullet bank, evidence-by-axis notes, relevant chapters) against the role into three buckets:
-   - **DIRECT (drill — strong, go deeper):** clean matches. Each tagged with the mock-interview axis/competency to drill (e.g. "drill {axis.competency} via {interviewer}").
+2. **Overlap map — drill vs. learn** — map the corpus (`positioning.md` incl. About Me + statements, `stories/README.md`, your master bullet bank, your evidence-by-axis notes if you keep any (optional), relevant chapters) against the role into three buckets:
+   - **DIRECT (drill — strong, go deeper):** clean matches. Each tagged with the mock-interview axis/competency to drill + the interviewer that owns it (`behavioral-pm-interviewer` for Axis 2 + 1.5/1.7; `ai-pm-interviewer` for Axis 3 + 4.3/4.4; `product-sense-pm-interviewer` for 1.1–1.4/1.8; `product-analytics-pm-interviewer` for 1.6 + analytics cases) — e.g. "drill {axis.competency} via {interviewer}".
    - **TANGENTIAL (bridge carefully):** adjacent; name the gap to acknowledge. Each tagged with a mock move.
    - **GAPS (study before the loop):** little/no evidence; each with a learn-move + honest framing.
    This section is the **bridge into `/mock-interview` targeting** — be honest, do not inflate overlap. For a warm/early call it's the multi-week prep plan, not all needed for the first conversation.
@@ -221,7 +221,7 @@ Pick 5 — 3 you'd ask anyone, 2 specific to this role's signals.
 ## Overlap map — drill vs. learn (feeds `/mock-interview`)  _[standard — from Step 5.5; strategic prep, not all needed for the first call]_
 
 ### 1. DIRECT OVERLAP — DRILL (already strong, go deeper)
-{4-6 clean matches; each cites the specific story/chapter/artifact + ends with "Mock: drill {axis.competency} via {interviewer}"}
+{4-6 clean matches; each cites the specific story/chapter/artifact + ends with "Mock: drill {axis.competency} via {interviewer}" — interviewer is one of `behavioral-pm-interviewer` / `ai-pm-interviewer` / `product-sense-pm-interviewer` / `product-analytics-pm-interviewer`}
 
 ### 2. TANGENTIAL OVERLAP — BRIDGE CAREFULLY (name the gap)
 {3-5 adjacent items; each names the gap to acknowledge + a mock move}
@@ -264,11 +264,3 @@ Review the prep doc before the call. Re-run with --round={different} if you have
 - **`stories/` has fewer than 3 deployable stories:** use what's there, flag the gap loudly. This is a real bottleneck and should keep being surfaced.
 - **Re-running for same Company + round:** append a `## Re-prep — {date}` section to the existing file rather than overwriting; preserves the original prep as a reference.
 - **Prep for a round-type you haven't done at this company yet:** create a new file with the round suffix; one company can have multiple prep files (e.g., `acme-pm-api-growth-screen.md`, `acme-pm-api-growth-onsite.md`).
-
----
-
-## Final step — Field-notes trigger check
-
-Before returning, run the canonical field-notes trigger procedure documented at `${JOBSEARCH_DIR}/field-notes.md` → "How modules invoke the trigger system".
-
-In short: check the trigger conditions; if any fired clearly, pre-draft the entry, ask the user the 60-sec-pitch question, append (or log to Skipped pauses on `skip` reply). Single ask per run, max. Never blocks the main work — this is the very last step after the run summary is delivered.

@@ -1,5 +1,5 @@
 ---
-description: For the top 5 highest-priority roles in queue.md, generate 4 artifacts each — tailored resume, cover letter, contacts list, and personalized outreach messages. Updates tracker.md in the same turn per role.
+description: The tailor stage. For the top highest-priority roles in queue.md, generate 4 artifacts each — tailored resume (behind the Judge gate), cover letter, contacts list, and personalized outreach. Marks each queue row `✎ DRAFTED` in the same turn (no tracker row until you apply via /job-search-track).
 ---
 
 You are running the `/job-search-draft` module — the materials drafter. Today's date is in your system context.
@@ -14,7 +14,7 @@ It uses Chrome (chrome-devtools MCP) **once per session** to refresh DM-history 
 
 ## Contract — invariants you MUST maintain
 
-1. **No artifact set without tracker row.** Every (resume + cover + contacts + outreach) bundle MUST be paired with a tracker.md update in the same turn. If you can't update the tracker, don't write the bundle.
+1. **No artifact set without a `✎ DRAFTED` queue annotation.** Every (resume + cover + contacts + outreach) bundle MUST be paired with a `✎ DRAFTED` mark on its `queue.md` row in the same turn (Step 3g). Do NOT create a tracker row at draft time — that happens on `/job-search-track applied`. If you can't annotate the queue row, don't write the bundle.
 2. **Read-only on work-history.** Never edit anything under `${WORKHISTORY_DIR}/`.
 3. **One role at a time.** Process sequentially, not in parallel. Checkpoint after each: ask *"continue to next?"* before proceeding.
 4. **No resume is "done" until the Judge has run.** Step 3b.8 (Judge pass via `resume-judge.md`) MUST execute for every resume, and its **scorecard MUST appear in the per-role report (3i)**. If the scorecard is absent from the report, the role is not complete — go back and run it. This is the standout gate; it is not optional and is not gated by any flag.
@@ -443,25 +443,19 @@ One message per contact in the contacts list (max 5).
 After writing the cover letter, check: which `stories/NN-*.md` would back this role in interviews? If you'd reuse the same 2 stories as the previous role drafted this session, flag to the user:
 > *"⚠️ Reusing {story-title} for the Nth role in a row. stories/ has {N} entries — log 'need a 3rd deployable story for AI-PM roles' in work-history/career-timeline.md."*
 
-### 3g. Update tracker.md (REQUIRED — same turn)
+### 3g. Mark the queue row `✎ DRAFTED` (REQUIRED — same turn)
 
-Append a row to `${JOBSEARCH_DIR}/applications/tracker.md`. **The tracker is an 8-column table — match the live header exactly (note the `Human conv` column, 4th):**
+**The role STAYS in `queue.md` — do NOT create a tracker row, do NOT remove it from the queue.** Per the tracking model (`docs/PRD.md` §4), a drafted-but-not-applied role lives in the queue marked `✎ DRAFTED`; the `applications/tracker.md` row is created **later** by `/job-search-track applied` when you actually apply. There is no `drafting` tracker status — that kept the funnel polluted with roles never pursued.
 
-| Company | Role | Status | Human conv | Applied | Next step | Contact | Notes |
-|---------|------|--------|------------|---------|-----------|---------|-------|
-| {Company} | {Role} | drafting | none | | review → send outreach to {top contact name} → apply | {top contact from contacts file} | `JD✓ {today}` Tier {T}, r{N}; resume + cover + {N} contacts |
+Edit the role's `queue.md` **Why** cell to append:
 
-- **`Human conv` defaults to `none`.** Only set `referral`/`recruiter`/`HM` once the *other side* has actually engaged (referral filed, recruiter/HM conversation) — never from "I sent a DM."
+`✎ DRAFTED {today} — resume{+cover} staged (resume/<slug>.*); judge {scorecard}; {N} contacts. Apply → /job-search-track applied "{Company} / {Role}".`
 
-**Newline-safe append — prevents the `||` row-concatenation bug (do NOT skip):**
-- **Never** anchor an Edit on the previous row's trailing ` |` and append ` | {Company} …` after it. That yields `… || {Company}` — two rows fused onto one physical line, which silently breaks the dashboard render and the funnel counts.
-- **Do** insert the new row on its own line immediately **ABOVE the `**Status values` legend line** (a stable anchor near the bottom of the table). The inserted text must be exactly `{full row}\n` with the legend line unchanged after it. Every data row occupies exactly one line: ends in ` |` then a single `\n`.
-- **No literal `|` inside any cell** (esp. Notes — pasted email subjects like "Thank you for applying to {Company} | Senior PM" contain one). A raw `|` is a phantom column break: replace it with `—` or `/` (or escape as `\|`). Each data row must have **exactly 8 cells / 9 pipes**.
-- **Verify after writing (REQUIRED):** `grep -c " || " applications/tracker.md` must return `0`, AND every data row must have 9 pipes (`awk -F'\|' '/^\| / && NF!=10'` prints nothing). If ≥1, you fused rows — split them (`… |⏎| {NextCompany} …`) before continuing. Also confirm the total row count rose by exactly the number of roles drafted (no silent dupes).
+This is the invariant: **every materials bundle is accounted for by a `✎ DRAFTED` queue annotation written the same turn.** If you can't annotate the queue row, don't write the bundle.
 
-### 3h. Remove row from queue.md
+### 3h. (the role stays in the queue)
 
-Delete the row from `queue.md`. (It lives in tracker.md now.) Preserve the rest of the table verbatim.
+No queue deletion at draft time. The row leaves `queue.md` only when `/job-search-track applied` moves it into the tracker. Preserve the rest of the queue table verbatim.
 
 ### 3i. Per-role report-back
 
@@ -472,7 +466,7 @@ Delete the row from `queue.md`. (It lives in tracker.md now.) Preserve the rest 
   contacts:  job-search/networking/contacts-{slug}.md ({N} contacts: T1={N1}, T2={N2}, T3={N3})
   outreach:  job-search/networking/outreach-{slug}.md ({N} messages)
   judge:     {JD-match X/Y} | 6-criteria {n PASS / n FAIL} | rewrites: {what changed} | residual: {[NEED]s or "none"}   ← REQUIRED (invariant 4); if this line is missing, the role isn't done
-  tracker:   row added (status `drafting`)
+  queue:     row marked `✎ DRAFTED` (stays in queue; apply → /job-search-track)
   {story-reuse warning if any}
   {sparse-coverage note if from 3d}
 
@@ -491,14 +485,13 @@ Files written:
   cover-letters/      +N
   networking/contacts-*  +N
   networking/outreach-*  +N
-Tracker:              +N rows, status `drafting`
-Queue:                N rows consumed
+Queue:                N rows marked `✎ DRAFTED` (still in queue)
 Judge:                N/N resumes passed the 6-criterion gate {list any residual [NEED]s per role}
 
 Next steps:
 - Review each draft + outreach message
 - Send outreach first (lower friction; replies set up warmer applications)
-- After applying, update tracker status → `applied`, set date
+- After you apply, run `/job-search-track applied "Company / Role"` — that creates the tracker row and clears the queue row
 
 {If any story-reuse warning fired:}
 Behavioral-stories bottleneck — N drafts reused the same stories. Add new STAR stories this week.
@@ -511,17 +504,9 @@ Consider interactive LinkedIn pass to add 2nd-degree mutuals for: {company list}
 
 - **Queue row missing URL:** draft using only Company + Role; note in resume that JD wasn't read; cover letter uses generic opener.
 - **Company already has a draft:** append `-v2.md` suffix; note the reason at top of new file.
-- **Tracker.md write fails:** delete the resume + cover + contacts + outreach you just wrote. Invariant 1 must hold.
+- **Queue annotation fails (can't mark `✎ DRAFTED`):** delete the resume + cover + contacts + outreach you just wrote. Invariant 1 must hold (no bundle without its queue annotation).
 - **No mutuals at all for a company in warm-intros.md and Chrome refresh also returns nothing:** contacts file lists zero contacts. Outreach file is created empty with a header note: "No mutuals mapped — skipping warm outreach; apply cold via the portal." Don't fail the role.
 - **`--no-chrome` passed, but warm-intros.md is sparse for the Company:** flag sparse coverage in the contacts file and proceed with whatever's there. Don't fail the role.
 - **DM-history index returns 0 entries (LinkedIn messaging page empty / load failed):** continue without the Tier 0 bucket; flag at end-of-session report so the user knows the DM-priority feature didn't get to fire.
 - **Top-5 contains a role where the JD was never fetched:** score using Company + Role + Location + priorities.md alone; flag in the per-role report that the rank is title-only.
 
-
----
-
-## Final step — Field-notes trigger check
-
-Before returning to the user, run the canonical field-notes trigger procedure documented at `${JOBSEARCH_DIR}/field-notes.md` → "How modules invoke the trigger system".
-
-In short: check the 5 trigger conditions; if any fired clearly, pre-draft the entry, ask the user the 60-sec-pitch question, append (or log to Skipped pauses on `skip` reply). Single ask per run, max. Never blocks the main work — this is the very last step after the run summary is delivered.
