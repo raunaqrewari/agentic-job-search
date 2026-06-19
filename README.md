@@ -1,81 +1,117 @@
 # Agentic Job Search
 
-An agentic job-search **operating system** that runs on [Claude Code](https://claude.com/claude-code). It treats the search as something *learnable*: one loop that discovers roles, ranks them against criteria you co-author, drafts tailored materials behind an un-skippable quality gate, tracks every application, and preps you per round — all from plain-text files on your own machine. And it **builds its own evidence**: you start with a 10-minute seed, and every practice interview writes what you said back into your bank.
+**Your job search, run as one learnable loop — entirely on your own machine.**
 
-> Built by [Raunaq Rewari](https://raunaqrewari.pages.dev) for his own search, then generalized so anyone can clone it. **Your data never leaves your computer.**
+It finds the right roles, ranks them by what you can actually win, writes materials good enough to stand out, tracks every application, and preps you for interviews — all from evidence that *builds itself* as you go. Runs on [Claude Code](https://claude.com/claude-code). No server, no signup, no data leaving your computer.
+
+> Built by [Raunaq Rewari](https://raunaqrewari.pages.dev) for his own search, then generalized so anyone can clone it.
 
 ---
 
-## What it does
+## The problem
 
-One loop — a flywheel, because **iterate feeds captured evidence back** into the bank that powers discover, rank, and tailor:
+A senior job search is a second full-time job, and every stage leaks effort:
+
+- **Discovery is noise.** Roles are scattered across LinkedIn, job boards, alerts, and referrals — and most are wrong (wrong level, wrong discipline, wrong location). You burn hours reading JDs you'd never take.
+- **Prioritization is gut-feel.** Thirty open tabs, and no honest answer to *"which three do I pursue today?"* You confuse *exciting* with *winnable*.
+- **Tailoring is slow and blends in.** A genuinely tailored resume takes an hour, so you cut corners, send generic, and vanish into the ATS.
+- **Warm paths go unused, threads go cold, prep gets reinvented** every single interview.
+- **Worst: there's no feedback loop.** You can't tell if you're improving — so effort and outcome feel disconnected, and the whole thing grinds you down.
+
+**The bet behind this tool:** treat the search as a *learnable system* — run from your own evidence, with a quality bar that won't let mediocre materials out the door, and a loop that gets sharper the more you use it.
+
+---
+
+## What it does — one loop
 
 ```
    discover ──▶ rank ──▶ tailor ──▶ track ──▶ prep ──▶ iterate
       ▲          (resume · cover · contacts · outreach,           │
-      │           behind the Judge gate)                          │
-      └──────────── evidence bank (the iterate stage backfills) ◀─┘
+      │           behind an un-skippable quality gate)            │
+      └──────────────  your evidence bank (iterate backfills it) ◀┘
 ```
 
-- **Discovers** roles via a sweep (Gmail job-alert digests + web/ATS search) and an interactive LinkedIn pull, dropping the ones that fail a hard filter.
-- **Ranks** every survivor by *can-I-win* × *do-I-want-it* against your hard filters, demonstrated domains, and target bands — not title-matching.
-- **Tailors** four artifacts per role from your own evidence, with a **Judge** that scores the resume on six criteria and blocks the hand-off until it passes.
-- **Tracks** every application in one file, advancing status from applied through offer.
-- **Preps** you per round, including practice against blind AI interviewers.
-- **Iterates** — every mock and real-interview debrief captures what surfaced and writes it back into your bank, so your evidence, resume, and ranking get sharper over time.
+- **Discovers** roles across the web, ATS boards, and your job alerts — and drops the ones that fail your hard filters before you ever read them.
+- **Ranks** the survivors by *can-I-win × do-I-want-it* against your demonstrated domains and target bands — not title-matching.
+- **Tailors** a resume, cover letter, contacts list, and warm-intro outreach per role — every resume cleared by a **Judge** that blocks anything generic or unfounded.
+- **Tracks** every application in one file and keeps your warm threads alive.
+- **Preps** you per round, then lets you rehearse against **blind AI interviewers** calibrated to a senior bar.
+- **Iterates:** every mock and real interview captures what you said and writes it back into your evidence — so your bank, your resume, and your ranking all get sharper over time.
 
-**You don't fill in everything up front.** You write a 10-minute seed; the loop builds the rest.
+---
 
-## What it is (and isn't)
+## Why it's different
 
-This is a **Claude Code skill system** — Markdown "skill modules" that orchestrate Claude against files on your machine. It is **not** a web app or a SaaS. There's no server, no signup, no data sync. You run it locally; everything stays in your folders.
+- **It ranks by whether you can *win*, not whether the title matches.** Tier is gated by the domains your work actually proves; your aspirations drive the daily shortlist, not false hope.
+- **An un-skippable quality gate.** Every resume passes a Judge that scores six criteria — impact, JD-match, relevance, differentiation, honesty, scan — and **blocks generic or fabricated material** (it cross-checks every city, date, and metric against your real evidence, and flags gaps as `[NEED]` rather than inventing).
+- **The evidence bank builds itself.** You don't write your life story up front. Drop in documents you already have (old resumes, performance reviews, brag docs) and it extracts them — or just *talk*: every mock interview captures what surfaced and files it into your bank. Onboarding is 10 minutes, not a weekend.
+- **It's yours, and it's local.** Plain-text files on your machine. No server, no account, no telemetry. Your career data never leaves your computer.
 
-## Requirements
+---
 
-- [Claude Code](https://claude.com/claude-code)
-- A logged-in Chrome (for the LinkedIn pull) and Gmail (for job-alert digests) — both via Claude Code's built-in integrations. *Optional but recommended.*
-- macOS or Linux. (The optional daily automation uses `launchd` on macOS / `cron` on Linux.)
+## Who it's for
 
-## Quick start
+Senior knowledge-workers running a serious search. The **discovery, ranking, tailoring, tracking, and the capture loop are discipline-agnostic** — they work from *your* criteria and *your* evidence, whatever your field. The **mock-interview panel ships tuned for product managers** today (a customizable competency map + swappable blind-interviewer agents), and is built to be adapted to your discipline — see [Customization](docs/CUSTOMIZATION.md).
 
+---
+
+## Get started
+
+You need [Claude Code](https://claude.com/claude-code), a terminal, and macOS or Linux. (Optional: a logged-in Chrome + Gmail for the LinkedIn/alert integrations; `pandoc` + a PDF engine to render resumes to DOCX/PDF.)
+
+**1. Clone and run setup** (~3 min — writes a gitignored `config.json`, scaffolds your folders):
 ```bash
 git clone https://github.com/raunaqrewari/agentic-job-search.git
 cd agentic-job-search
-./setup.sh        # interactive: writes config.json + scaffolds your folders from templates/
+./setup.sh
 ```
 
-Then, in Claude Code, fill the 10-minute seed and run your first discover and draft. Full walkthrough → **[docs/QUICKSTART.md](docs/QUICKSTART.md)**.
+**2. Give it your evidence** — two ways, do either or both:
+- **Have old docs?** Drop previous resumes, performance reviews, or brag docs into `work-history/source-docs/`, then run `/job-search-intake` — it extracts your timeline, bullets, and contact facts into your bank.
+- **Starting fresh?** Fill the 10-minute `work-history/seed.md` (career skeleton + 3–5 wins + one positioning sentence). The rest fills in as you go.
+
+**3. Set your priorities** in `job-search/priorities.md` (`## Current focus`): discipline, seniority, location, the domains you can defend, the directions you want.
+
+**4. Run the loop** in Claude Code:
+```
+/job-search-discover     # ranked queue of roles worth your time
+/job-search-draft        # tailored resume + cover + outreach, behind the Judge
+/job-search-track applied "Company / Role"   # after you apply
+/mock-interview          # rehearse — and grow your evidence bank
+```
+
+Full step-by-step walkthrough → **[docs/QUICKSTART.md](docs/QUICKSTART.md)**.
+
+---
 
 ## The commands
 
-The product is one loop — **discover → rank → tailor → track → prep → iterate**:
+| Command | Stage | What it does |
+|---|---|---|
+| `/job-search-intake` | onboarding | Ingest existing docs → pre-build your evidence bank |
+| `/job-search-discover` | discover + rank | Sweep (Gmail digests + web + ATS) → ranked queue + daily slate |
+| `/job-search-pull` | discover + rank | Interactive LinkedIn pull + learning-signal update |
+| `/job-search-draft` | tailor | Resume + cover + contacts + outreach, behind the Judge |
+| `/job-search-track` | track | Record an application, advance status, sweep Gmail for updates |
+| `/job-search-prep` | prep | Per-round interview prep docs |
+| `/mock-interview` | prep + iterate | Rehearse vs. blind AI interviewers; capture writes results back to your bank |
 
-| Command | Stage | What it does | Frequency |
-|---|---|---|---|
-| `/job-search-intake` | onboarding | Ingest existing docs (old resumes, perf reviews, brag docs) → pre-build your evidence bank | once, at start |
-| `/job-search-discover` | discover + rank | Sweep (Gmail digests + web + ATS) → ranked queue + daily apply slate | daily (automatable) |
-| `/job-search-pull` | discover + rank | Interactive LinkedIn pull + learning-signal update | 2–3×/week |
-| `/job-search-draft` | tailor | Draft resume + cover + contacts + outreach behind the Judge gate | on demand |
-| `/job-search-track` | track | Record an application, advance status, sweep Gmail for updates | per application |
-| `/job-search-prep` | prep | Per-round interview prep docs | before interviews |
-| `/mock-interview` | prep + iterate | Practice vs. blind AI interviewers; capture writes results back to your bank | ongoing |
-
-## How it fits together
-
-You start with two short things (the `setup.sh` scaffolds blank, example-filled versions):
-
-1. **`work-history/seed.md`** — your 10-minute seed: career skeleton (companies/titles/dates), 3–5 raw one-line wins, and one positioning sentence. That's it. The rest of `work-history/` — the full resume bullet bank (`resume-master.md`), behavioral `stories/`, per-era `chapters/`, and the `positioning.md` statements — starts as scaffolded examples and **fills itself in as you go**: every `/mock-interview` and `/job-search-debrief` captures what you said and writes it back. The coverage table in `stories/README.md` is your progress bar.
-2. **`priorities.md`** — your hard filters, demonstrated domains, and target bands. You own "Current focus"; the agent maintains "Observed patterns." This is what discovery ranks against.
-
-`discovery.md` — the role-first query set the sweep runs — is scaffolded for you and tunable later.
-
-The first draft is intentionally rough: with a thin bank, the Judge flags `[NEED: …]` gaps honestly instead of fabricating. The loop is what makes it good.
-
-Architecture in depth → **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. The full product spec → **[docs/PRD.md](docs/PRD.md)**. Customizing it → **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)**.
+---
 
 ## Privacy
 
-Your resume, work history, applications, and interview notes are sensitive. They stay on your machine — `.gitignore` keeps them out of git, and the system never uploads them anywhere. Read the model → **[docs/PRIVACY.md](docs/PRIVACY.md)**.
+Your resume, work history, applications, and interview notes are some of the most sensitive data you have. They **stay on your machine** — `config.json` and your data folders are gitignored, and nothing is ever uploaded. The Chrome/Gmail integrations ride your *existing* logins and store no credentials. The honest, complete account → **[docs/PRIVACY.md](docs/PRIVACY.md)**.
+
+## What it is (and isn't)
+
+A **Claude Code skill system** — Markdown "skill modules" that orchestrate Claude against plain-text files in your own folders. It is **not** a web app or a SaaS. There's no server, no signup, no sync. You run it locally; everything stays in your folders.
+
+## Under the hood
+
+- **[docs/PRD.md](docs/PRD.md)** — the product spec (the loop, the tracking model, what's deliberately *not* built).
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — how the pieces fit, including the capture flywheel and the resume Judge.
+- **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)** — tune the ranking, the discovery queries, and the interview panel for your discipline.
+- **[dev/feedback-sim/](dev/feedback-sim/)** — how the loop is tested: a synthetic customer is driven through it end-to-end and scored. Build-in-the-open.
 
 ## License
 
