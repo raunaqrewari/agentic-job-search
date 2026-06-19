@@ -49,6 +49,14 @@ A senior job search is a second full-time job, and every stage leaks effort:
 
 ---
 
+## How the files connect
+
+Everything is plain-text files on your machine. The **`work-history/` evidence bank** is the heart: you fill it once (drop in existing docs via `/job-search-intake`, or the 10-minute `seed.md`), the loop **reads** it to discover, rank, and tailor, and every mock interview **writes back** into it — the flywheel that makes your materials sharper over time.
+
+![How the files connect — the work-history evidence bank at the center, fed by /job-search-intake and interview-capture, read by the discover → draft (behind the Judge) → track pipeline](docs/file-architecture.svg)
+
+---
+
 ## Who it's for
 
 Senior knowledge-workers running a serious search. The **discovery, ranking, tailoring, tracking, and the capture loop are discipline-agnostic** — they work from *your* criteria and *your* evidence, whatever your field. The **mock-interview panel ships tuned for product managers** today (a customizable competency map + swappable blind-interviewer agents), and is built to be adapted to your discipline — see [Customization](docs/CUSTOMIZATION.md).
