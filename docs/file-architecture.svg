@@ -1,0 +1,81 @@
+<svg viewBox="0 0 1000 640" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif">
+<title>How the files connect in Agentic Job Search</title>
+<desc>The work-history evidence bank is the heart. You fill it via /job-search-intake (from existing docs) and the 10-minute seed; the loop (discover, draft behind the Judge, track) reads it and your priorities to produce a ranked queue, tailored materials, and a tracker; mock interviews write captured material back into the bank.</desc>
+<defs>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#9aa3ad"/></marker>
+<marker id="ahg" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#2f9e7d"/></marker>
+<marker id="aha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#d39a1f"/></marker>
+</defs>
+
+<rect x="6" y="6" width="988" height="628" rx="18" fill="#fbfcfd" stroke="#e6e8eb" stroke-width="1.5"/>
+
+<text x="40" y="46" font-size="23" font-weight="700" fill="#1f242b">How the files connect</text>
+<text x="40" y="71" font-size="13" fill="#6b7280">Your evidence bank is the heart — you fill it once, the loop reads it, every interview grows it.</text>
+
+<rect x="726" y="33" width="13" height="13" rx="3" fill="#e9f6f1" stroke="#2f9e7d"/>
+<text x="745" y="44" font-size="12" fill="#15493a">your files</text>
+<rect x="838" y="33" width="13" height="13" rx="3" fill="#e8effd" stroke="#3f6fd6"/>
+<text x="857" y="44" font-size="12" fill="#1d3c7a">commands</text>
+
+<rect x="40" y="92" width="350" height="30" rx="8" fill="#e9f6f1" stroke="#2f9e7d" stroke-width="1.5"/>
+<text x="56" y="111" font-size="12" fill="#15493a">You tune:  config.json · priorities.md · discovery.md</text>
+<line x1="120" y1="122" x2="120" y2="129" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+
+<g>
+<rect x="40" y="130" width="140" height="46" rx="10" fill="#e8effd" stroke="#3f6fd6" stroke-width="1.5"/>
+<text x="110" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d3c7a">/job-search-discover</text>
+<line x1="180" y1="153" x2="197" y2="153" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="199" y="130" width="96" height="46" rx="10" fill="#e9f6f1" stroke="#2f9e7d" stroke-width="1.5"/>
+<text x="247" y="158" text-anchor="middle" font-size="12" fill="#15493a">queue.md</text>
+<line x1="295" y1="153" x2="312" y2="153" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="314" y="130" width="132" height="46" rx="10" fill="#e8effd" stroke="#3f6fd6" stroke-width="1.5"/>
+<text x="380" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d3c7a">/job-search-draft</text>
+<line x1="446" y1="153" x2="463" y2="153" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="465" y="130" width="176" height="46" rx="10" fill="#e9f6f1" stroke="#2f9e7d" stroke-width="1.5"/>
+<text x="553" y="158" text-anchor="middle" font-size="10.5" fill="#15493a">resume/ · cover/ · networking/</text>
+<line x1="641" y1="153" x2="658" y2="153" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="660" y="130" width="126" height="46" rx="10" fill="#e8effd" stroke="#3f6fd6" stroke-width="1.5"/>
+<text x="723" y="158" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d3c7a">/job-search-track</text>
+<line x1="786" y1="153" x2="803" y2="153" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="805" y="130" width="155" height="46" rx="10" fill="#e9f6f1" stroke="#2f9e7d" stroke-width="1.5"/>
+<text x="882" y="150" text-anchor="middle" font-size="11" fill="#15493a">applications/</text>
+<text x="882" y="166" text-anchor="middle" font-size="11" fill="#15493a">tracker.md</text>
+</g>
+
+<line x1="380" y1="176" x2="380" y2="185" stroke="#e1604f" stroke-width="1.5"/>
+<rect x="326" y="185" width="108" height="22" rx="11" fill="#fdecea" stroke="#e1604f" stroke-width="1.5"/>
+<text x="380" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9b2f22">⟨ Judge gate ⟩</text>
+
+<line x1="392" y1="300" x2="392" y2="209" stroke="#2f9e7d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahg)"/>
+<text x="401" y="258" font-size="11" font-style="italic" fill="#2f9e7d">reads ↑</text>
+
+<rect x="300" y="300" width="400" height="124" rx="16" fill="#fdf1da" stroke="#d6a02a" stroke-width="2.5"/>
+<text x="500" y="338" text-anchor="middle" font-size="16.5" font-weight="700" fill="#6f4d10">work-history/  —  your evidence bank</text>
+<text x="500" y="366" text-anchor="middle" font-size="12.5" fill="#7a5410">resume-master.md · career-timeline.md</text>
+<text x="500" y="387" text-anchor="middle" font-size="12.5" fill="#7a5410">stories/ · chapters/ · synthesis/positioning.md</text>
+<text x="500" y="409" text-anchor="middle" font-size="10.5" font-style="italic" fill="#9a7530">read-only to the loop · grows via intake + capture</text>
+
+<path d="M150 488 C 200 450, 250 440, 318 426" fill="none" stroke="#2f9e7d" stroke-width="2" marker-end="url(#ahg)"/>
+<text x="150" y="463" font-size="10.5" font-style="italic" fill="#2f9e7d">builds the bank</text>
+
+<path d="M838 552 C 800 480, 740 445, 678 426" fill="none" stroke="#d39a1f" stroke-width="2.5" marker-end="url(#aha)"/>
+<text x="712" y="498" font-size="11" font-weight="600" font-style="italic" fill="#b07d18">writes back · the flywheel</text>
+
+<rect x="70" y="486" width="150" height="42" rx="10" fill="#e8effd" stroke="#3f6fd6" stroke-width="1.5"/>
+<text x="145" y="512" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d3c7a">/job-search-intake</text>
+<rect x="40" y="556" width="152" height="50" rx="10" fill="#e9f6f1" stroke="#2f9e7d" stroke-width="1.5"/>
+<text x="116" y="577" text-anchor="middle" font-size="12" fill="#15493a">source-docs/</text>
+<text x="116" y="593" text-anchor="middle" font-size="9.5" fill="#4f7d6c">old resumes · reviews</text>
+<rect x="206" y="556" width="104" height="50" rx="10" fill="#e9f6f1" stroke="#2f9e7d" stroke-width="1.5"/>
+<text x="258" y="577" text-anchor="middle" font-size="12" fill="#15493a">seed.md</text>
+<text x="258" y="593" text-anchor="middle" font-size="9.5" fill="#4f7d6c">10-min start</text>
+<line x1="116" y1="556" x2="128" y2="529" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="258" y1="556" x2="178" y2="529" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+
+<rect x="556" y="556" width="166" height="50" rx="10" fill="#e8effd" stroke="#3f6fd6" stroke-width="1.5"/>
+<text x="639" y="577" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d3c7a">/mock-interview</text>
+<text x="639" y="593" text-anchor="middle" font-size="9.5" fill="#5566a0">+ /job-search-prep</text>
+<rect x="752" y="556" width="166" height="50" rx="10" fill="#e8effd" stroke="#3f6fd6" stroke-width="1.5"/>
+<text x="835" y="585" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d3c7a">interview-capture</text>
+<line x1="722" y1="581" x2="751" y2="581" stroke="#9aa3ad" stroke-width="2" marker-end="url(#ah)"/>
+</svg>
