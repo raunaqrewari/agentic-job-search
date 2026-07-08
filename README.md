@@ -105,6 +105,7 @@ Full step-by-step walkthrough → **[docs/QUICKSTART.md](docs/QUICKSTART.md)**.
 | `/job-search-track` | track | Record an application, advance status, sweep Gmail for updates |
 | `/job-search-prep` | prep | Per-round interview prep docs |
 | `/mock-interview` | prep + iterate | Rehearse vs. blind AI interviewers; capture writes results back to your bank |
+| `/job-search-upskill` | iterate | Skill-gap heatmap across your target roles → a prioritized learning plan with resources |
 
 ---
 
