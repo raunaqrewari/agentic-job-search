@@ -1,0 +1,46 @@
+# CI for the framework itself — no live network, no LLM calls.
+# Asserts the repo stays internally consistent (refs resolve, no PII, valid
+# JSON/shell) and that `setup.sh` scaffolds a working folder from templates.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Lint (refs · frontmatter · JSON · shell · privacy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run lint.sh
+        run: bash tools/lint.sh
+
+  setup-smoke:
+    name: setup.sh scaffolds from templates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run setup.sh non-interactively
+        run: |
+          printf 'CI User\nci@example.com\nci-handle\nProduct Manager\n%s/data/js\n%s/data/wh\n' "$PWD" "$PWD" | ./setup.sh
+      - name: Assert key files scaffolded
+        run: |
+          set -e
+          test -f config.json
+          test -f data/wh/seed.md
+          test -f data/wh/source-docs/README.md
+          test -f data/wh/resume-master.md
+          test -f data/js/priorities.md
+          test -f data/js/discovery.md
+          test -f data/js/interview-prep/competency-map.md
+          test -x data/js/_tools/render-resume.sh
+          test -x data/js/_tools/render-cover.sh
+          test -f data/js/_tools/letterhead.md
+          echo "✓ scaffold complete"
+      - name: Re-run is safe (idempotent, no clobber prompt via 'N')
+        run: |
+          printf 'N\n' | ./setup.sh | grep -q "Keeping existing config" && echo "✓ re-run guarded"

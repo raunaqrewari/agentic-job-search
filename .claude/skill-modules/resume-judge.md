@@ -1,3 +1,7 @@
+---
+description: The resume quality gate. Scores a drafted resume on 6 criteria (impact/layman, JD-match, relevance, differentiation, honesty/provenance, scan/format) PASS/FAIL, rewrites only the FAILs, re-renders, and re-judges once. Called by job-search-draft Step 3b.8 — the un-skippable standout gate; not invoked directly.
+---
+
 # Resume Judge — generate → evaluate → revise rubric
 
 > **Reusable evaluator. Called by `job-search-draft.md` Step 3b.8 after a resume is drafted + rendered.** Inspired by OSS tailoring loops (judge scores N criteria, rewrites only the failures, iterates with a no-hallucination policy) + JD-match scoring. Purpose: catch the resume that "blends in" before it's sent.
