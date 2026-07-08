@@ -1,5 +1,7 @@
 # Agentic Job Search
 
+[![CI](https://github.com/raunaqrewari/agentic-job-search/actions/workflows/ci.yml/badge.svg)](https://github.com/raunaqrewari/agentic-job-search/actions/workflows/ci.yml)
+
 **Your job search, run as one learnable loop — entirely on your own machine.**
 
 It finds the right roles, ranks them by what you can actually win, writes materials good enough to stand out, tracks every application, and preps you for interviews — all from evidence that *builds itself* as you go. Runs on [Claude Code](https://claude.com/claude-code). No server, no signup, no data leaving your computer.
