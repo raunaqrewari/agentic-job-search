@@ -48,6 +48,15 @@ while IFS= read -r sh; do
   bash -n "$sh" 2>/dev/null && pass "$sh" || fail "$sh has a syntax error"
 done < <(find . -name '*.sh' -not -path './.git/*' | sort)
 
+# ── 4b. Python files compile ─────────────────────────────────────────────────
+sec "4b. python syntax (py_compile)"
+found_py=0
+while IFS= read -r py; do
+  found_py=1
+  python3 -m py_compile "$py" 2>/dev/null && pass "$py" || fail "$py has a syntax error"
+done < <(find tools tests -name '*.py' 2>/dev/null | sort)
+[ "$found_py" = 0 ] && pass "(no python files)"
+
 # ── 5. JSON files parse ──────────────────────────────────────────────────────
 sec "5. JSON validity"
 for j in config.example.json; do

@@ -76,9 +76,16 @@ For each query in `discovery.md` → "Role-attribute query set" → "Concrete We
 2. From results, keep greenhouse/ashby/company-ATS JD URLs that look like a specific role posting (not a board index). Keep the WebSearch *result snippet* alongside each URL — it's a reliable fallback when fetch is thin (see Step 6).
 3. Resolve each promising URL to its **ATS JSON API** (see Step 6 — do NOT fetch the HTML job page) to confirm it's live + extract the JD. Cap ~10 resolutions in this step.
 
-## Step 4 — Optional ATS sweep of the high-conviction company list
+## Step 4 — ATS sweep of the high-conviction company list (deterministic)
 
-For the (secondary) company list in `discovery.md`, `WebFetch` `job-boards.greenhouse.io/{slug}` and `jobs.ashbyhq.com/{slug}` for any company with a known slug. Extract net-new Senior+ Product-PM roles. Cap ~8 companies per run. This is supplementary to Steps 2–3, not the backbone.
+For the (secondary) company list in `discovery.md`, **prefer the deterministic client over scraping** — it returns the board's live postings as clean JSON and is far more reliable than an LLM reading an HTML board (a stale board once yielded 8/13 dead roles in testing):
+
+```bash
+python3 tools/ats-search.py search greenhouse {slug}    # or: ashby | lever
+python3 tools/ats-search.py search greenhouse {slug} --query "product manager" --limit 15
+```
+
+Each result is `{ats,id,title,location,department,url,updated}`. Run it for any company with a known ATS + slug (Greenhouse/Ashby/Lever). Extract net-new Senior+ Product-PM roles. Cap ~8 companies per run. For SmartRecruiters/Workable/Workday (not yet in the client), fall back to their JSON endpoint (Step 6) or `WebFetch`. Supplementary to Steps 2–3, not the backbone. *(Extend the client with a new ATS: see `tools/README.md`.)*
 
 ## Step 5 — Dedupe (reuse pull Step 6 logic)
 
@@ -100,7 +107,11 @@ Also dedupe within the run's own pool (same role surfaced by Gmail + WebSearch).
 | `{co}.smartrecruiters.com/...` | `https://api.smartrecruiters.com/v1/companies/{co}/postings` |
 | Workday `*.myworkdayjobs.com/...` | `…/wday/cxs/{tenant}/{site}/jobs` (POST) — or mark JD-vet-deferred if awkward |
 
-**Liveness gate:** API 404 / not-found → the role is **CLOSED**; drop it (log under Skipped/closed). API returns the posting → it's live; use its content as the JD.
+**Deterministic liveness (preferred for Greenhouse/Ashby/Lever):** rather than eyeballing a fetch, use the client — it returns `{"live": true|false}` by checking the board's current listing:
+```bash
+python3 tools/ats-search.py liveness greenhouse {slug} {job-id}
+```
+**Liveness gate:** `live:false` (or a JSON-API 404 for the ATSes not in the client) → the role is **CLOSED**; drop it (log under Skipped/closed). Live → use its content as the JD.
 **Fallback when no JSON API resolves (or it's thin):** use the **WebSearch result snippet** from Step 3 to score a *preliminary* tier, and tag the queue row `JD-vet deferred` — do NOT assign a confident Tier 1 off a snippet alone. Never assign any tier to a role you could not confirm is live.
 
 Then score the live JD using `priorities.md` **in order**:
