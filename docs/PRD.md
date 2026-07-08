@@ -26,7 +26,7 @@ A senior job search is a second full-time job, and every stage leaks effort:
 | tailor | Resume + cover + contacts + outreach per role, behind the **Judge** gate | `/job-search-draft` |
 | track | Record applications + advance status; keep warm threads alive | `/job-search-track` |
 | prep | Per-round prep docs + practice vs. blind AI interviewers | `/job-search-prep`, `/mock-interview` |
-| iterate | Capture what surfaced in any interview → write it back into the bank | `interview-capture`, `/job-search-debrief` |
+| iterate | Capture what surfaced in any interview → write it back into the bank; turn gaps across your target roles into a prioritized learning plan | `interview-capture`, `/job-search-debrief`, `/job-search-upskill` |
 
 ### Launch announcement (north star — benefit-first)
 > **Stop sending resumes into the void.** [Product] turns your job search into a system that finds the right roles, ranks them by what you can actually win, and writes materials good enough to stand out — all from evidence that builds itself as you go. It discovers roles and drops the wrong ones, ranks the rest by *can-I-win × do-I-want-it*, tailors a resume/cover/outreach behind a quality gate that blocks anything generic, tracks every application, preps you per round against blind AI interviewers, and iterates — every practice or real interview captures what you said and writes it back into your evidence, so your bank, resume, and ranking get sharper over time. **You don't fill in everything up front: start with a 10-minute seed; the loop builds the rest.** Your career data never leaves your machine.
