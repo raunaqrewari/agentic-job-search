@@ -19,6 +19,17 @@ jobs:
       - name: Run lint.sh
         run: bash tools/lint.sh
 
+  unit-tests:
+    name: Unit tests (tools/)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests (stdlib unittest — no deps, no network)
+        run: python3 -m unittest discover -s tests -v
+
   setup-smoke:
     name: setup.sh scaffolds from templates
     runs-on: ubuntu-latest
