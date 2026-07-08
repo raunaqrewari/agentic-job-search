@@ -64,14 +64,18 @@ done
 # ── 7. Privacy auto-fail scan (nothing personal ships) ───────────────────────
 sec "7. privacy auto-fail scan"
 priv_ok=1
+# NOTE: this script contains the very tokens it searches for, so it must be
+# excluded from every scan — git grep only sees TRACKED files, so once committed
+# the linter would self-match (this exact bug was caught by CI, not local runs).
+X=(':!tools/lint.sh')
 # home paths (the agents' scan-instruction text uses /Users/[a-z]+/, which does NOT match /Users/[a-z]<letter>)
-git grep -qnE "/Users/[a-z]" -- . 2>/dev/null && { fail "absolute home path (/Users/...)"; priv_ok=0; git grep -nE "/Users/[a-z]" | sed 's/^/      /'; }
-# personal email
-git grep -qniE "raunaqrewari1992@|[a-z0-9._-]+@gmail\.com" -- . ':!LICENSE' 2>/dev/null && { fail "personal email in tree"; priv_ok=0; }
+git grep -qnE "/Users/[a-z]" -- . "${X[@]}" 2>/dev/null && { fail "absolute home path (/Users/...)"; priv_ok=0; git grep -nE "/Users/[a-z]" -- . "${X[@]}" | sed 's/^/      /'; }
+# personal email (match any gmail / *.local, no hard-coded personal address in this file)
+git grep -qniE "[a-z0-9._-]+@gmail\.com|[a-z0-9._-]+@[a-z0-9-]+\.local" -- . ':!LICENSE' "${X[@]}" 2>/dev/null && { fail "personal email in tree"; priv_ok=0; }
 # author's private projects / employers as data
-git grep -qniE "\bkindrd\b|menlo park" -- . 2>/dev/null && { fail "private project / employer token"; priv_ok=0; }
+git grep -qniE "\bkindrd\b|menlo park" -- . "${X[@]}" 2>/dev/null && { fail "private project / employer token"; priv_ok=0; }
 # secrets
-git grep -qnE "sk-ant-|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20}|-----BEGIN [A-Z]+ PRIVATE KEY-----" -- . ':!tools/lint.sh' 2>/dev/null && { fail "possible secret/token"; priv_ok=0; }
+git grep -qnE "sk-ant-|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20}|-----BEGIN [A-Z]+ PRIVATE KEY-----" -- . "${X[@]}" 2>/dev/null && { fail "possible secret/token"; priv_ok=0; }
 [ "$priv_ok" = 1 ] && pass "no PII / secrets in tracked files"
 
 # ── Result ───────────────────────────────────────────────────────────────────
